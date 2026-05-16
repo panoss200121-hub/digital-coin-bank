@@ -8,306 +8,322 @@ const navTargets = ["/how-it-works", "#compliance", "#partners", "#pilot"];
 
 const content = {
   en: {
-    navTagline: "Cash-to-digital change platform",
+    navTagline: "Coin change infrastructure",
     navItems: ["Flow", "Compliance", "Partners", "Pilot"],
     navBadge: "MVP concept",
-    eyebrow: "Compliance-aware coin change infrastructure",
-    headline: "Cash customers pay as usual. Coin change moves digitally.",
+    eyebrow: "Cash-to-digital bridge for spare coins",
+    headline: "Keep paying cash. Stop losing the coins.",
     subheadline:
-      "Digital Coin Bank is a cash-to-digital bridge for physical coin change. The customer pays with cash, the merchant owes coin change, and instead of handing over coins, the merchant sends that change to the customer's Coin Bank wallet.",
-    explanationCards: [
+      "Digital Coin Bank upgrades the coin-change moment. The customer pays with cash, the merchant calculates the coin change owed, and instead of handing over spare coins, the merchant sends that value to the customer's Coin Bank wallet.",
+    notes: [
       {
-        title: "Not the customer payment",
+        title: "Not Apple Pay",
         description:
-          "The app does not process the cash purchase at MVP stage.",
+          "The MVP does not replace the customer's cash payment at checkout.",
       },
       {
-        title: "Not Apple Pay or a card",
+        title: "Not a card product",
         description:
-          "The platform starts after checkout, when change is owed.",
+          "Coin Bank starts after the purchase, when the merchant owes coin change.",
+      },
+      {
+        title: "A digital piggy bank",
+        description:
+          "Small change is stored properly in a wallet ledger instead of disappearing.",
       },
     ],
-    primaryButton: "View the cash-to-wallet flow",
-    secondaryButton: "Review pilot infrastructure",
-    demo: {
-      label: "Live demo scenario",
-      title: "Cash purchase complete",
-      badge: "Demo only",
-      cashTendered: "Cash tendered",
-      purchaseTotal: "Purchase total",
-      coinChange: "Coin change owed",
-      sendAction: "Send to Coin Bank wallet",
-      walletCredit: "Wallet ledger credit",
-      recorded: "Recorded",
+    primaryButton: "See the coin flow",
+    secondaryButton: "View pilot model",
+    visual: {
+      label: "Counter example",
+      cash: "Cash paid",
+      total: "Purchase total",
+      change: "Coin change owed",
+      action: "Send spare coins digitally",
+      wallet: "Coin Bank wallet",
+      ledger: "Wallet ledger entry",
       receipt: "Receipt R-2048",
       merchant: "Merchant M-1182",
       user: "User U-3921",
     },
-    flowEyebrow: "Cash purchase to digital wallet",
-    flowTitle: "The flow must be understood before the product is trusted.",
-    transactionFlow: [
+    flowEyebrow: "Cash to coin change to wallet",
+    flowTitle: "The product does not fight cash. It upgrades the change.",
+    flowItems: [
       {
-        label: "1",
-        title: "Cash paid",
-        description: "The customer pays the merchant with physical cash.",
-      },
-      {
-        label: "2",
-        title: "Coins owed",
+        title: "Customer pays with cash",
         description:
-          "The merchant calculates the coin change from the receipt.",
+          "The checkout remains familiar for cash-heavy retail environments.",
       },
       {
-        label: "3",
-        title: "Change sent",
-        description: "Only the coin change is sent digitally to Coin Bank.",
-      },
-      {
-        label: "4",
-        title: "Wallet credited",
+        title: "Merchant owes coin change",
         description:
-          "The customer receives a wallet ledger entry for the change.",
+          "The receipt creates a small value that is usually returned as physical coins.",
+      },
+      {
+        title: "Coins become a digital credit",
+        description:
+          "The merchant sends only the coin change to the customer's Coin Bank wallet.",
+      },
+      {
+        title: "Wallet becomes a piggy bank",
+        description:
+          "The customer can collect, save, and later use future micro-investment features.",
       },
     ],
-    problemEyebrow: "What problem we solve",
-    problemTitle: "Coins are small. The infrastructure problem is not.",
-    problemDescription:
-      "Digital Coin Bank treats coin change as a structured wallet ledger event, not an afterthought. It gives customers clarity, merchants a cleaner counter workflow, and partners a more auditable path from cash to digital value.",
+    piggyEyebrow: "Digital piggy bank",
+    piggyTitle: "Small change, stored properly.",
+    piggyDescription:
+      "Digital Coin Bank gives spare coins a destination. It turns the tiny amounts that normally disappear into a visible wallet balance with receipt context, merchant traceability, and a clear audit trail.",
+    piggyCards: [
+      "Keep paying cash at the counter.",
+      "Stop carrying small coins after each purchase.",
+      "Watch coin change collect in a wallet ledger.",
+      "Save first, consider future micro-investments later.",
+    ],
+    problemEyebrow: "Problem solved",
+    problemTitle: "Coins get lost, ignored, or expensive to handle.",
     problems: [
       {
-        title: "Loose coins disappear from the financial journey",
+        title: "For customers",
         description:
-          "Small amounts are often lost, left behind, or spent without visibility. Coin Bank turns that forgotten change into a traceable digital balance.",
+          "Spare coins often vanish into pockets, drawers, or impulse spending. Coin Bank makes them visible and useful.",
       },
       {
-        title: "Cash merchants still need a modern change experience",
+        title: "For merchants",
         description:
-          "Participating stores can reduce physical coin handling while keeping the customer payment flow familiar: cash first, digital change second.",
+          "Physical coin handling slows the counter, creates friction, and adds reconciliation burden.",
       },
       {
-        title: "Banks need clearer cash-to-digital rails",
+        title: "For banks and investors",
         description:
-          "The platform is designed around receipt IDs, merchant traceability, wallet ledgers, and audit trails before any regulated integrations are added.",
+          "Cash-heavy retail needs traceable infrastructure that can bridge small offline value into digital finance.",
       },
     ],
-    stepsEyebrow: "How the transaction works",
-    stepsTitle: "A post-checkout process for change, not payment.",
-    stepsDescription:
-      "The MVP concept keeps cash payment outside the app. Coin Bank begins when the merchant has already received cash and needs to return coin change.",
-    transactionSteps: [
+    transferEyebrow: "Merchant transfer",
+    transferTitle: "A precise workflow for the coin-change moment.",
+    transferDescription:
+      "The merchant has already received cash. Coin Bank records and routes the change portion only, using simulated MVP logic until real regulated providers are approved.",
+    transferSteps: [
       "Customer pays the full purchase amount with cash.",
-      "Merchant calculates the coin change owed from the receipt.",
-      'Customer asks: "Send it to my Coin Bank."',
+      "Merchant calculates the coin change owed.",
+      'Customer says: "Send it to my Coin Bank."',
       "Merchant scans a wallet code or enters a customer identifier.",
-      "Coin Bank records the receipt ID, merchant ID, user ID, timestamp, and change amount.",
-      "The wallet ledger is credited, ready for savings and future micro-investment features.",
+      "Receipt ID, merchant ID, user ID, timestamp, and amount are recorded.",
+      "The customer wallet receives a ledger credit for the coin change.",
     ],
-    rolesEyebrow: "Platform roles",
-    rolesTitle: "Built for customers, merchants, and bank partners.",
+    partnersEyebrow: "Customers, merchants, bank partners",
+    partnersTitle: "A simple user idea with serious infrastructure potential.",
     audiences: [
       {
         title: "Customers",
         description:
-          "A simple way to collect small change, see receipt-backed wallet entries, and build savings without changing how they pay at the counter.",
+          "I can keep paying cash, but my coins do not get lost anymore. My spare change becomes a visible balance.",
       },
       {
         title: "Merchants",
         description:
-          "A cleaner post-purchase workflow that reduces coin handling, supports receipt traceability, and can start with manual or QR-based entry.",
+          "I can reduce coin handling and offer a cleaner post-purchase experience without changing the cash payment.",
       },
       {
         title: "Bank partners",
         description:
-          "A pilot-ready cash-to-digital bridge that can later connect to compliant wallet, reconciliation, and reporting infrastructure.",
+          "This can become a traceable infrastructure layer between cash-heavy retail and digital finance.",
       },
     ],
-    complianceEyebrow: "Compliance-aware by design",
-    complianceTitle: "Serious infrastructure starts with traceability.",
+    complianceEyebrow: "Compliance-aware infrastructure",
+    complianceTitle: "Trust starts with records, not promises.",
     complianceDescription:
-      "Digital Coin Bank should not imply live regulated banking approval in the MVP. Instead, the platform concept models the controls needed for future review: audit trail, merchant traceability, AML threshold logic, wallet freeze readiness, and tax-aware records.",
+      "Digital Coin Bank is a compliance-aware MVP concept, not a live regulated banking product yet. The model is designed around audit trail, merchant traceability, wallet ledger controls, AML threshold logic, wallet freeze readiness, and tax-aware records.",
     complianceItems: [
       "Receipt ID",
       "Merchant ID",
       "User ID",
       "Timestamp",
+      "Wallet ledger",
       "AML threshold logic",
-      "Wallet freeze readiness",
+      "Freeze readiness",
       "Audit trail",
-      "Tax traceability",
     ],
     futureEyebrow: "Future micro-investment layer",
-    futureTitle: "Savings first. Investment features later.",
+    futureTitle: "First collect the coins. Later, make them work harder.",
     futureDescription:
-      "Coin Bank can later help customers direct accumulated change toward savings goals or micro-investment preferences. That layer is future-facing only: no real investment execution, brokerage, or regulated provider integration is active in the MVP concept.",
+      "The first product layer is micro-savings: spare coins collected safely in a wallet. A later layer can let customers direct accumulated change toward savings goals or future micro-investment preferences, with no real investment execution in the MVP.",
     pilotEyebrow: "Pilot-ready infrastructure",
-    pilotTitle: "Designed to test the operating model before scaling.",
-    pilotMetrics: [
-      { value: "EUR 0.58", label: "Example coin change credited" },
-      { value: "R-2048", label: "Receipt trace attached" },
+    pilotTitle: "Built to test the cash-to-digital change model safely.",
+    pilotDescription:
+      "A sensible pilot starts with demo merchant entry, wallet-code routing, receipt-backed wallet ledger records, and compliance review screens before adding payments, authentication, banking APIs, or investment providers.",
+    pilotStats: [
+      { value: "EUR 0.58", label: "Coin change stored" },
+      { value: "R-2048", label: "Receipt trace" },
       { value: "M-1182", label: "Merchant traceability" },
     ],
-    pilotDescription:
-      "The safest pilot tests manual entry, QR or wallet-code routing, wallet ledger records, and compliance review screens before any live financial integrations are introduced.",
-    ctaEyebrow: "Strong final CTA",
+    ctaEyebrow: "Build the first controlled pilot",
     ctaTitle:
-      "Validate the cash-to-digital-change model with a controlled MVP pilot.",
+      "Turn spare coins into a trusted digital wallet habit before adding regulated integrations.",
     ctaDescription:
-      "Digital Coin Bank is an MVP concept platform, not a live regulated banking product yet. The next step is to demonstrate the merchant change flow, wallet ledger, audit trail, and compliance-aware controls with simulated data only.",
-    ctaPrimary: "Start with the merchant flow",
-    ctaSecondary: "Map compliance requirements",
+      "The next safe step is to demonstrate the merchant change flow, customer wallet ledger, audit trail, and compliance-aware controls with simulated data only.",
+    ctaPrimary: "Open the flow page",
+    ctaSecondary: "Review compliance model",
   },
   el: {
-    navTagline: "Πλατφόρμα ψηφιακής επιστροφής ρέστων",
+    navTagline: "Υποδομή για ψηφιακά ρέστα",
     navItems: ["Ροή", "Συμμόρφωση", "Συνεργάτες", "Πιλοτικό"],
     navBadge: "MVP concept",
-    eyebrow: "Υποδομή ρέστων με επίγνωση συμμόρφωσης",
-    headline:
-      "Ο πελάτης πληρώνει κανονικά με μετρητά. Τα ψιλά γίνονται ψηφιακά.",
+    eyebrow: "Γέφυρα από μετρητά σε ψηφιακά ψιλά",
+    headline: "Πληρώνεις με μετρητά. Δεν χάνεις πια τα ψιλά.",
     subheadline:
-      "Το Digital Coin Bank είναι μια γέφυρα από μετρητά σε ψηφιακή αξία για φυσικά κέρματα. Ο πελάτης πληρώνει με μετρητά, ο έμπορος οφείλει ρέστα σε κέρματα και, αντί να δώσει φυσικά ψιλά, στέλνει αυτά τα ρέστα στο Coin Bank wallet του πελάτη.",
-    explanationCards: [
+      "Το Digital Coin Bank αναβαθμίζει τη στιγμή των ρέστων. Ο πελάτης πληρώνει με μετρητά, ο έμπορος υπολογίζει τα ψιλά που οφείλονται και, αντί να δώσει φυσικά κέρματα, στέλνει την αξία στο Coin Bank wallet του πελάτη.",
+    notes: [
       {
-        title: "Δεν είναι η πληρωμή του πελάτη",
+        title: "Δεν είναι Apple Pay",
         description:
-          "Στο στάδιο MVP, η εφαρμογή δεν επεξεργάζεται την αγορά με μετρητά.",
+          "Στο MVP δεν αντικαθιστά την πληρωμή του πελάτη στο ταμείο.",
       },
       {
-        title: "Δεν είναι Apple Pay ή κάρτα",
+        title: "Δεν είναι προϊόν κάρτας",
         description:
-          "Η πλατφόρμα ξεκινά μετά το ταμείο, όταν ο έμπορος οφείλει ρέστα.",
+          "Το Coin Bank ξεκινά μετά την αγορά, όταν ο έμπορος οφείλει ρέστα.",
+      },
+      {
+        title: "Ένας ψηφιακός κουμπαράς",
+        description:
+          "Τα μικρά ρέστα αποθηκεύονται σωστά σε wallet ledger αντί να χάνονται.",
       },
     ],
-    primaryButton: "Δείτε τη ροή μετρητά-σε-wallet",
-    secondaryButton: "Δείτε την πιλοτική υποδομή",
-    demo: {
-      label: "Παράδειγμα demo",
-      title: "Η αγορά με μετρητά ολοκληρώθηκε",
-      badge: "Μόνο demo",
-      cashTendered: "Μετρητά που δόθηκαν",
-      purchaseTotal: "Σύνολο αγοράς",
-      coinChange: "Ρέστα σε κέρματα",
-      sendAction: "Αποστολή στο Coin Bank wallet",
-      walletCredit: "Πίστωση wallet ledger",
-      recorded: "Καταγράφηκε",
+    primaryButton: "Δείτε τη ροή των ρέστων",
+    secondaryButton: "Δείτε το πιλοτικό μοντέλο",
+    visual: {
+      label: "Παράδειγμα στο ταμείο",
+      cash: "Μετρητά που δόθηκαν",
+      total: "Σύνολο αγοράς",
+      change: "Ρέστα σε κέρματα",
+      action: "Ψηφιακή αποστολή ρέστων",
+      wallet: "Coin Bank wallet",
+      ledger: "Εγγραφή στο wallet ledger",
       receipt: "Απόδειξη R-2048",
       merchant: "Έμπορος M-1182",
       user: "Χρήστης U-3921",
     },
-    flowEyebrow: "Από αγορά με μετρητά σε ψηφιακό wallet",
+    flowEyebrow: "Από μετρητά σε ψιλά και μετά σε wallet",
     flowTitle:
-      "Η ροή πρέπει να γίνεται κατανοητή πριν χτιστεί εμπιστοσύνη στο προϊόν.",
-    transactionFlow: [
+      "Το προϊόν δεν πολεμά τα μετρητά. Αναβαθμίζει μόνο τη στιγμή των ρέστων.",
+    flowItems: [
       {
-        label: "1",
-        title: "Πληρωμή με μετρητά",
-        description: "Ο πελάτης πληρώνει τον έμπορο με φυσικά μετρητά.",
+        title: "Ο πελάτης πληρώνει με μετρητά",
+        description:
+          "Η εμπειρία στο ταμείο μένει γνώριμη για αγορές όπου τα μετρητά παραμένουν σημαντικά.",
       },
       {
-        label: "2",
-        title: "Οφείλονται ψιλά",
+        title: "Ο έμπορος οφείλει ψιλά",
         description:
-          "Ο έμπορος υπολογίζει τα ρέστα σε κέρματα από την απόδειξη.",
+          "Η απόδειξη δημιουργεί μια μικρή αξία που συνήθως επιστρέφεται ως φυσικά κέρματα.",
       },
       {
-        label: "3",
-        title: "Αποστολή ρέστων",
+        title: "Τα κέρματα γίνονται ψηφιακή πίστωση",
         description:
-          "Μόνο τα ρέστα σε κέρματα αποστέλλονται ψηφιακά στο Coin Bank.",
+          "Ο έμπορος στέλνει μόνο τα ρέστα στο Coin Bank wallet του πελάτη.",
       },
       {
-        label: "4",
-        title: "Πίστωση wallet",
+        title: "Το wallet λειτουργεί σαν κουμπαράς",
         description:
-          "Ο πελάτης λαμβάνει εγγραφή στο wallet ledger για τα ρέστα.",
+          "Ο πελάτης μπορεί να συλλέγει, να αποταμιεύει και αργότερα να χρησιμοποιεί μελλοντικές λειτουργίες micro-investment.",
       },
     ],
-    problemEyebrow: "Ποιο πρόβλημα λύνουμε",
-    problemTitle: "Τα ψιλά είναι μικρά. Το πρόβλημα υποδομής δεν είναι.",
-    problemDescription:
-      "Το Digital Coin Bank αντιμετωπίζει τα ρέστα σε κέρματα ως δομημένο γεγονός wallet ledger, όχι ως λεπτομέρεια. Δίνει διαφάνεια στους πελάτες, καθαρότερη ροή στο ταμείο για τους εμπόρους και πιο ελέγξιμη διαδρομή από μετρητά σε ψηφιακή αξία για συνεργάτες.",
+    piggyEyebrow: "Ψηφιακός κουμπαράς",
+    piggyTitle: "Μικρά ρέστα, σωστά αποθηκευμένα.",
+    piggyDescription:
+      "Το Digital Coin Bank δίνει προορισμό στα ψιλά. Μετατρέπει τα μικρά ποσά που συνήθως χάνονται σε ορατό υπόλοιπο wallet, με σύνδεση σε απόδειξη, merchant traceability και καθαρό audit trail.",
+    piggyCards: [
+      "Συνεχίζεις να πληρώνεις με μετρητά.",
+      "Δεν κουβαλάς μικρά κέρματα μετά από κάθε αγορά.",
+      "Βλέπεις τα ψιλά να συγκεντρώνονται σε wallet ledger.",
+      "Πρώτα αποταμίευση, αργότερα πιθανές micro-investment λειτουργίες.",
+    ],
+    problemEyebrow: "Το πρόβλημα που λύνουμε",
+    problemTitle: "Τα ψιλά χάνονται, αγνοούνται ή κοστίζουν στη διαχείριση.",
     problems: [
       {
-        title: "Τα φυσικά ψιλά χάνονται από την οικονομική διαδρομή",
+        title: "Για πελάτες",
         description:
-          "Μικρά ποσά συχνά χάνονται, μένουν πίσω ή ξοδεύονται χωρίς ορατότητα. Το Coin Bank μετατρέπει αυτά τα ξεχασμένα ρέστα σε ανιχνεύσιμο ψηφιακό υπόλοιπο.",
+          "Τα μικρά κέρματα συχνά χάνονται σε τσέπες, συρτάρια ή αυθόρμητες αγορές. Το Coin Bank τα κάνει ορατά και χρήσιμα.",
       },
       {
-        title: "Οι έμποροι με μετρητά χρειάζονται σύγχρονη εμπειρία ρέστων",
+        title: "Για εμπόρους",
         description:
-          "Τα συμμετέχοντα καταστήματα μπορούν να μειώσουν τη διαχείριση κερμάτων, κρατώντας γνώριμη τη ροή πληρωμής: πρώτα μετρητά, μετά ψηφιακά ρέστα.",
+          "Η διαχείριση φυσικών κερμάτων καθυστερεί το ταμείο, δημιουργεί τριβή και δυσκολεύει τη συμφωνία.",
       },
       {
-        title: "Οι τραπεζικοί συνεργάτες χρειάζονται καθαρότερες ράγες",
+        title: "Για τράπεζες και επενδυτές",
         description:
-          "Η πλατφόρμα σχεδιάζεται γύρω από receipt IDs, merchant traceability, wallet ledgers και audit trails πριν προστεθεί οποιαδήποτε ρυθμιζόμενη διασύνδεση.",
+          "Το cash-heavy retail χρειάζεται ανιχνεύσιμη υποδομή που συνδέει μικρές offline αξίες με την ψηφιακή χρηματοοικονομία.",
       },
     ],
-    stepsEyebrow: "Πώς λειτουργεί η συναλλαγή",
-    stepsTitle: "Διαδικασία μετά το ταμείο για ρέστα, όχι για πληρωμή.",
-    stepsDescription:
-      "Το MVP concept κρατά την πληρωμή με μετρητά εκτός εφαρμογής. Το Coin Bank ξεκινά όταν ο έμπορος έχει ήδη λάβει τα μετρητά και πρέπει να επιστρέψει ρέστα σε κέρματα.",
-    transactionSteps: [
+    transferEyebrow: "Μεταφορά από τον έμπορο",
+    transferTitle: "Μια καθαρή ροή για τη στιγμή των ρέστων.",
+    transferDescription:
+      "Ο έμπορος έχει ήδη λάβει τα μετρητά. Το Coin Bank καταγράφει και μεταφέρει μόνο το ποσό των ρέστων, με simulated MVP logic μέχρι να εγκριθούν πραγματικοί ρυθμιζόμενοι πάροχοι.",
+    transferSteps: [
       "Ο πελάτης πληρώνει ολόκληρο το ποσό αγοράς με μετρητά.",
-      "Ο έμπορος υπολογίζει τα ρέστα σε κέρματα από την απόδειξη.",
-      "Ο πελάτης ζητά: «Στείλτε τα στο Coin Bank μου».",
+      "Ο έμπορος υπολογίζει τα ψιλά που οφείλονται.",
+      "Ο πελάτης λέει: «Στείλτε τα στο Coin Bank μου».",
       "Ο έμπορος σαρώνει wallet code ή εισάγει αναγνωριστικό πελάτη.",
-      "Το Coin Bank καταγράφει receipt ID, merchant ID, user ID, timestamp και ποσό ρέστων.",
-      "Το wallet ledger πιστώνεται, έτοιμο για αποταμίευση και μελλοντικές λειτουργίες micro-investment.",
+      "Καταγράφονται receipt ID, merchant ID, user ID, timestamp και ποσό.",
+      "Το wallet του πελάτη λαμβάνει ledger credit για τα ψιλά.",
     ],
-    rolesEyebrow: "Ρόλοι πλατφόρμας",
-    rolesTitle: "Σχεδιασμένο για πελάτες, εμπόρους και τραπεζικούς συνεργάτες.",
+    partnersEyebrow: "Πελάτες, έμποροι, τραπεζικοί συνεργάτες",
+    partnersTitle: "Απλή ιδέα για τον χρήστη, σοβαρή υποδομή για την αγορά.",
     audiences: [
       {
         title: "Πελάτες",
         description:
-          "Ένας απλός τρόπος να συγκεντρώνουν μικρά ρέστα, να βλέπουν wallet entries συνδεδεμένα με αποδείξεις και να χτίζουν αποταμίευση χωρίς να αλλάζουν τον τρόπο πληρωμής στο ταμείο.",
+          "Μπορώ να συνεχίσω να πληρώνω με μετρητά, αλλά τα ψιλά μου δεν χάνονται. Γίνονται ορατό υπόλοιπο.",
       },
       {
         title: "Έμποροι",
         description:
-          "Πιο καθαρή ροή μετά την αγορά, με λιγότερη διαχείριση κερμάτων, receipt traceability και δυνατότητα έναρξης με χειροκίνητη ή QR-based καταχώρηση.",
+          "Μπορώ να μειώσω τη διαχείριση κερμάτων και να προσφέρω καλύτερη εμπειρία μετά την αγορά, χωρίς να αλλάξω την πληρωμή με μετρητά.",
       },
       {
         title: "Τραπεζικοί συνεργάτες",
         description:
-          "Μια pilot-ready γέφυρα από μετρητά σε ψηφιακή αξία, που μπορεί αργότερα να συνδεθεί με compliant wallet, reconciliation και reporting υποδομή.",
+          "Μπορεί να εξελιχθεί σε ανιχνεύσιμο layer υποδομής ανάμεσα στο cash-heavy retail και την ψηφιακή χρηματοοικονομία.",
       },
     ],
-    complianceEyebrow: "Compliance-aware από τον σχεδιασμό",
-    complianceTitle: "Η σοβαρή υποδομή ξεκινά με traceability.",
+    complianceEyebrow: "Compliance-aware υποδομή",
+    complianceTitle: "Η εμπιστοσύνη ξεκινά από τα records, όχι από υποσχέσεις.",
     complianceDescription:
-      "Το Digital Coin Bank δεν πρέπει να παρουσιάζεται ως live ρυθμιζόμενο τραπεζικό προϊόν στο MVP. Αντίθετα, το concept μοντελοποιεί ελέγχους για μελλοντική αξιολόγηση: audit trail, merchant traceability, AML threshold logic, wallet freeze readiness και φορολογικά ανιχνεύσιμες εγγραφές.",
+      "Το Digital Coin Bank είναι compliance-aware MVP concept, όχι live ρυθμιζόμενο τραπεζικό προϊόν ακόμα. Το μοντέλο σχεδιάζεται γύρω από audit trail, merchant traceability, wallet ledger controls, AML threshold logic, wallet freeze readiness και φορολογικά ανιχνεύσιμες εγγραφές.",
     complianceItems: [
       "Receipt ID",
       "Merchant ID",
       "User ID",
       "Timestamp",
+      "Wallet ledger",
       "AML threshold logic",
-      "Wallet freeze readiness",
+      "Freeze readiness",
       "Audit trail",
-      "Tax traceability",
     ],
     futureEyebrow: "Μελλοντικό micro-investment layer",
-    futureTitle: "Πρώτα αποταμίευση. Επενδυτικές λειτουργίες αργότερα.",
+    futureTitle: "Πρώτα μαζεύεις τα ψιλά. Αργότερα μπορούν να δουλέψουν περισσότερο.",
     futureDescription:
-      "Το Coin Bank μπορεί αργότερα να βοηθήσει τους πελάτες να κατευθύνουν συγκεντρωμένα ρέστα σε στόχους αποταμίευσης ή micro-investment επιλογές. Αυτό το layer είναι μελλοντικό μόνο: στο MVP concept δεν υπάρχει πραγματική εκτέλεση επενδύσεων, brokerage ή σύνδεση με ρυθμιζόμενο πάροχο.",
+      "Το πρώτο layer είναι micro-savings: ψιλά που συγκεντρώνονται με ασφάλεια σε wallet. Σε επόμενη φάση, οι πελάτες μπορούν να κατευθύνουν το συσσωρευμένο υπόλοιπο σε στόχους αποταμίευσης ή μελλοντικές micro-investment επιλογές, χωρίς πραγματική εκτέλεση επενδύσεων στο MVP.",
     pilotEyebrow: "Pilot-ready infrastructure",
     pilotTitle:
-      "Σχεδιασμένο για δοκιμή του λειτουργικού μοντέλου πριν την κλιμάκωση.",
-    pilotMetrics: [
-      { value: "EUR 0.58", label: "Παράδειγμα πίστωσης ρέστων" },
-      { value: "R-2048", label: "Receipt trace attached" },
+      "Σχεδιασμένο για ασφαλή δοκιμή του cash-to-digital change μοντέλου.",
+    pilotDescription:
+      "Ένα σωστό pilot ξεκινά με demo merchant entry, wallet-code routing, receipt-backed wallet ledger records και compliance review screens πριν προστεθούν payments, authentication, banking APIs ή investment providers.",
+    pilotStats: [
+      { value: "EUR 0.58", label: "Ψιλά αποθηκευμένα" },
+      { value: "R-2048", label: "Receipt trace" },
       { value: "M-1182", label: "Merchant traceability" },
     ],
-    pilotDescription:
-      "Το ασφαλέστερο πιλοτικό δοκιμάζει manual entry, QR ή wallet-code routing, wallet ledger records και compliance review screens πριν προστεθούν live financial integrations.",
-    ctaEyebrow: "Τελικό CTA",
+    ctaEyebrow: "Χτίστε το πρώτο ελεγχόμενο pilot",
     ctaTitle:
-      "Επικυρώστε το μοντέλο cash-to-digital-change με ελεγχόμενο MVP pilot.",
+      "Μετατρέψτε τα ψιλά σε αξιόπιστη wallet συνήθεια πριν από ρυθμιζόμενες διασυνδέσεις.",
     ctaDescription:
-      "Το Digital Coin Bank είναι MVP concept πλατφόρμα, όχι live ρυθμιζόμενο τραπεζικό προϊόν ακόμα. Το επόμενο βήμα είναι να παρουσιαστεί η ροή ρέστων του εμπόρου, το wallet ledger, το audit trail και οι compliance-aware έλεγχοι μόνο με simulated data.",
-    ctaPrimary: "Ξεκινήστε με τη ροή εμπόρου",
-    ctaSecondary: "Χαρτογράφηση compliance απαιτήσεων",
+      "Το επόμενο ασφαλές βήμα είναι να παρουσιαστεί η ροή ρέστων του εμπόρου, το wallet ledger του πελάτη, το audit trail και οι compliance-aware έλεγχοι μόνο με simulated data.",
+    ctaPrimary: "Άνοιγμα σελίδας ροής",
+    ctaSecondary: "Έλεγχος compliance μοντέλου",
   },
 } as const;
 
@@ -318,13 +334,14 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#041226] text-white">
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_10%,rgba(143,211,255,0.22),transparent_32%),linear-gradient(135deg,rgba(11,43,78,0.95),rgba(4,18,38,1)_55%,rgba(2,9,20,1))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_12%,rgba(157,205,230,0.18),transparent_30%),radial-gradient(circle_at_18%_28%,rgba(190,155,92,0.16),transparent_26%),linear-gradient(135deg,#071a33,#041226_58%,#020815)]" />
         <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-14 px-6 py-8 sm:px-8 lg:px-12">
           <header className="flex flex-col gap-4 rounded-[2rem] border border-white/10 bg-white/7 px-5 py-4 shadow-2xl shadow-black/15 backdrop-blur lg:flex-row lg:items-center lg:justify-between lg:rounded-full">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#9bdcff] text-sm font-bold text-[#041226] shadow-lg shadow-[#9bdcff]/20">
-                  DCB
+                <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#d8bd7a]/60 bg-[#c7a65a] text-sm font-bold text-[#041226] shadow-lg shadow-[#c7a65a]/20">
+                  <span className="absolute inset-1 rounded-full border border-[#f2dc9a]/60" />
+                  <span className="relative">DCB</span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold tracking-wide text-white">
@@ -335,7 +352,7 @@ export default function Home() {
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-[#9bdcff]/40 px-3 py-1.5 text-xs font-semibold text-[#d9f2ff] lg:hidden">
+              <span className="rounded-full border border-[#d8bd7a]/40 px-3 py-1.5 text-xs font-semibold text-[#f4ddb0] lg:hidden">
                 {copy.navBadge}
               </span>
             </div>
@@ -358,7 +375,7 @@ export default function Home() {
                   <button
                     className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                       language === option
-                        ? "bg-[#9bdcff] text-[#041226] shadow-lg shadow-[#9bdcff]/15"
+                        ? "bg-[#d8bd7a] text-[#041226] shadow-lg shadow-[#d8bd7a]/15"
                         : "text-[#b7c8da] hover:text-white"
                     }`}
                     key={option}
@@ -370,7 +387,7 @@ export default function Home() {
                 ))}
               </div>
               <button
-                className="hidden rounded-full border border-[#9bdcff]/40 px-4 py-2 text-sm font-semibold text-[#d9f2ff] lg:block"
+                className="hidden rounded-full border border-[#d8bd7a]/40 px-4 py-2 text-sm font-semibold text-[#f4ddb0] lg:block"
                 type="button"
               >
                 {copy.navBadge}
@@ -378,9 +395,9 @@ export default function Home() {
             </div>
           </header>
 
-          <section className="grid items-center gap-12 pb-16 pt-8 lg:grid-cols-[1.02fr_0.98fr] lg:pb-24 lg:pt-14">
+          <section className="grid items-center gap-12 pb-16 pt-8 lg:grid-cols-[1fr_1fr] lg:pb-24 lg:pt-14">
             <div className="space-y-8">
-              <div className="inline-flex w-fit rounded-full border border-[#9bdcff]/30 bg-[#9bdcff]/10 px-4 py-2 text-sm font-medium text-[#c9efff]">
+              <div className="inline-flex w-fit rounded-full border border-[#d8bd7a]/30 bg-[#d8bd7a]/10 px-4 py-2 text-sm font-medium text-[#f4ddb0]">
                 {copy.eyebrow}
               </div>
               <div className="space-y-6">
@@ -391,13 +408,13 @@ export default function Home() {
                   {copy.subheadline}
                 </p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {copy.explanationCards.map((card) => (
+              <div className="grid gap-3 md:grid-cols-3">
+                {copy.notes.map((card) => (
                   <div
-                    className="rounded-3xl border border-[#9bdcff]/20 bg-white/8 p-5"
+                    className="rounded-3xl border border-white/10 bg-white/8 p-5"
                     key={card.title}
                   >
-                    <p className="text-sm font-semibold text-[#9bdcff]">
+                    <p className="text-sm font-semibold text-[#f4ddb0]">
                       {card.title}
                     </p>
                     <p className="mt-2 text-sm leading-6 text-[#c9d8e8]">
@@ -408,7 +425,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
-                  className="rounded-full bg-[#9bdcff] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
+                  className="rounded-full bg-[#d8bd7a] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#d8bd7a]/20"
                   href="/how-it-works"
                 >
                   {copy.primaryButton}
@@ -426,71 +443,65 @@ export default function Home() {
               <div className="rounded-[1.6rem] bg-[#f7fbff] p-5 text-[#041226]">
                 <div className="flex items-center justify-between border-b border-[#dbe9f5] pb-5">
                   <div>
-                    <p className="text-sm font-semibold text-[#54708a]">
-                      {copy.demo.label}
+                    <p className="text-sm font-semibold text-[#64758a]">
+                      {copy.visual.label}
                     </p>
                     <h2 className="mt-1 text-2xl font-semibold">
-                      {copy.demo.title}
+                      {copy.visual.change}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-[#e4f6ff] px-3 py-1 text-xs font-semibold text-[#11618f]">
-                    {copy.demo.badge}
-                  </span>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#d8bd7a]/70 bg-[#f1dfae] text-lg font-bold text-[#5b461b]">
+                    58c
+                  </div>
                 </div>
 
                 <div className="mt-5 grid gap-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-2xl bg-white p-4 shadow-sm">
                       <p className="text-sm text-[#617890]">
-                        {copy.demo.cashTendered}
+                        {copy.visual.cash}
                       </p>
                       <p className="mt-2 text-2xl font-semibold">EUR 10.00</p>
                     </div>
                     <div className="rounded-2xl bg-white p-4 shadow-sm">
                       <p className="text-sm text-[#617890]">
-                        {copy.demo.purchaseTotal}
+                        {copy.visual.total}
                       </p>
                       <p className="mt-2 text-2xl font-semibold">EUR 9.42</p>
                     </div>
                   </div>
 
-                  <div className="rounded-3xl border border-[#dbe9f5] bg-[#ecf8ff] p-5">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <p className="text-sm font-semibold text-[#11618f]">
-                          {copy.demo.coinChange}
-                        </p>
-                        <p className="mt-1 text-4xl font-semibold">EUR 0.58</p>
-                      </div>
-                      <div className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-[#29465f] shadow-sm">
-                        {copy.demo.sendAction}
-                      </div>
-                    </div>
+                  <div className="relative rounded-3xl border border-[#d8bd7a]/50 bg-[#fff8e8] p-5">
+                    <div className="absolute right-5 top-5 h-12 w-12 rounded-full border border-[#bfc8d2] bg-[#eef2f6]" />
+                    <p className="text-sm font-semibold text-[#86672a]">
+                      {copy.visual.action}
+                    </p>
+                    <p className="mt-2 text-4xl font-semibold">EUR 0.58</p>
                   </div>
 
                   <div className="rounded-3xl bg-[#041226] p-5 text-white">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-4">
                       <div>
                         <p className="text-sm text-[#9bb5cc]">
-                          {copy.demo.walletCredit}
+                          {copy.visual.wallet}
                         </p>
                         <p className="mt-1 text-2xl font-semibold">
                           +EUR 0.58
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#9bdcff] px-3 py-1 text-xs font-semibold text-[#041226]">
-                        {copy.demo.recorded}
-                      </span>
+                      <div className="rounded-2xl border border-[#9bdcff]/30 bg-[#9bdcff]/10 px-4 py-3 text-sm font-semibold text-[#c9efff]">
+                        {copy.visual.ledger}
+                      </div>
                     </div>
                     <div className="mt-5 grid gap-2 text-xs text-[#c9d8e8] sm:grid-cols-3">
                       <span className="rounded-full bg-white/10 px-3 py-2">
-                        {copy.demo.receipt}
+                        {copy.visual.receipt}
                       </span>
                       <span className="rounded-full bg-white/10 px-3 py-2">
-                        {copy.demo.merchant}
+                        {copy.visual.merchant}
                       </span>
                       <span className="rounded-full bg-white/10 px-3 py-2">
-                        {copy.demo.user}
+                        {copy.visual.user}
                       </span>
                     </div>
                   </div>
@@ -513,13 +524,19 @@ export default function Home() {
               </h2>
             </div>
             <div className="grid gap-4 lg:grid-cols-4">
-              {copy.transactionFlow.map((item) => (
+              {copy.flowItems.map((item, index) => (
                 <article
                   className="rounded-3xl border border-[#dce7f0] bg-white p-6 shadow-sm"
                   key={item.title}
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#041226] text-sm font-semibold text-white">
-                    {item.label}
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-semibold ${
+                      index === 1
+                        ? "bg-[#d8bd7a] text-[#041226]"
+                        : "bg-[#041226] text-white"
+                    }`}
+                  >
+                    {index + 1}
                   </div>
                   <h3 className="mt-6 text-xl font-semibold">{item.title}</h3>
                   <p className="mt-3 leading-7 text-[#526a80]">
@@ -530,17 +547,41 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+          <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="rounded-[2rem] bg-[#041226] p-8 text-white">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9bdcff]">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8bd7a]">
+                {copy.piggyEyebrow}
+              </p>
+              <h2 className="mt-4 text-4xl font-semibold tracking-normal">
+                {copy.piggyTitle}
+              </h2>
+              <p className="mt-5 leading-8 text-[#c9d8e8]">
+                {copy.piggyDescription}
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {copy.piggyCards.map((card) => (
+                <div
+                  className="rounded-3xl border border-[#dce7f0] bg-white p-6 shadow-sm"
+                  key={card}
+                >
+                  <div className="mb-5 h-10 w-10 rounded-full border border-[#d8bd7a]/70 bg-[#fff4d6]" />
+                  <p className="font-medium leading-7 text-[#29465f]">
+                    {card}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="rounded-[2rem] bg-[#dfe6ee] p-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#617083]">
                 {copy.problemEyebrow}
               </p>
               <h2 className="mt-4 text-4xl font-semibold tracking-normal">
                 {copy.problemTitle}
               </h2>
-              <p className="mt-5 leading-8 text-[#c9d8e8]">
-                {copy.problemDescription}
-              </p>
             </div>
             <div className="grid gap-4">
               {copy.problems.map((problem) => (
@@ -558,20 +599,20 @@ export default function Home() {
           </section>
 
           <section className="rounded-[2rem] border border-[#dce7f0] bg-white p-8 shadow-sm">
-            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                  {copy.stepsEyebrow}
+                  {copy.transferEyebrow}
                 </p>
                 <h2 className="mt-4 text-4xl font-semibold tracking-normal">
-                  {copy.stepsTitle}
+                  {copy.transferTitle}
                 </h2>
                 <p className="mt-5 leading-8 text-[#526a80]">
-                  {copy.stepsDescription}
+                  {copy.transferDescription}
                 </p>
               </div>
               <div className="grid gap-3">
-                {copy.transactionSteps.map((step, index) => (
+                {copy.transferSteps.map((step, index) => (
                   <div
                     className="flex gap-4 rounded-2xl bg-[#f5f9fc] p-4"
                     key={step}
@@ -591,10 +632,10 @@ export default function Home() {
           <section id="partners">
             <div className="mb-8 max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                {copy.rolesEyebrow}
+                {copy.partnersEyebrow}
               </p>
               <h2 className="mt-4 text-4xl font-semibold tracking-normal">
-                {copy.rolesTitle}
+                {copy.partnersTitle}
               </h2>
             </div>
             <div className="grid gap-5 lg:grid-cols-3">
@@ -616,14 +657,14 @@ export default function Home() {
             className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr]"
             id="compliance"
           >
-            <div className="rounded-[2rem] bg-[#dff3ff] p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#11618f]">
+            <div className="rounded-[2rem] bg-[#dfe6ee] p-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#617083]">
                 {copy.complianceEyebrow}
               </p>
               <h2 className="mt-4 text-4xl font-semibold tracking-normal">
                 {copy.complianceTitle}
               </h2>
-              <p className="mt-5 leading-8 text-[#38566f]">
+              <p className="mt-5 leading-8 text-[#3e5368]">
                 {copy.complianceDescription}
               </p>
             </div>
@@ -655,14 +696,14 @@ export default function Home() {
               </p>
             </div>
             <div className="rounded-[2rem] bg-[#041226] p-8 text-white">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9bdcff]">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8bd7a]">
                 {copy.pilotEyebrow}
               </p>
               <h2 className="mt-4 text-4xl font-semibold tracking-normal">
                 {copy.pilotTitle}
               </h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                {copy.pilotMetrics.map((metric) => (
+                {copy.pilotStats.map((metric) => (
                   <div
                     className="rounded-3xl border border-white/10 bg-white/8 p-5"
                     key={metric.label}
@@ -687,7 +728,7 @@ export default function Home() {
       <section className="bg-[#041226] px-6 py-20 text-white sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-white/10 bg-white/[0.07] p-8 shadow-2xl shadow-black/25 lg:grid-cols-[1fr_0.75fr] lg:p-10">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9bdcff]">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8bd7a]">
               {copy.ctaEyebrow}
             </p>
             <h2 className="mt-4 max-w-3xl text-4xl font-semibold tracking-normal sm:text-5xl">
@@ -699,7 +740,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col justify-end gap-3">
             <a
-              className="rounded-full bg-[#9bdcff] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
+              className="rounded-full bg-[#d8bd7a] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#d8bd7a]/20"
               href="/how-it-works"
             >
               {copy.ctaPrimary}
