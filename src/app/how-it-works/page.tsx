@@ -1,205 +1,252 @@
-const transferMethods = [
-  {
-    title: "POS integration",
-    description:
-      "A future merchant POS connection can calculate coin change and prepare a Coin Bank transfer automatically.",
-  },
-  {
-    title: "QR / wallet code",
-    description:
-      "The customer can show a wallet code so the merchant can route the change to the right Coin Bank wallet.",
-  },
-  {
-    title: "Merchant manual entry",
-    description:
-      "For the MVP demo flow, the merchant can enter the receipt details, change amount, and customer identifier manually.",
-  },
-];
+"use client";
 
-const processSteps = [
-  "Customer pays with cash",
-  "Merchant calculates change",
-  'Customer requests "Send it to my Coin Bank"',
-  "Merchant enters or scans the customer identifier",
-  "Wallet receives the change",
-  "Customer can save or later invest",
-];
+import Link from "next/link";
+import { useState } from "react";
 
-const complianceItems = [
-  "Receipt ID",
-  "Merchant ID",
-  "User ID",
-  "Timestamp",
-  "AML threshold logic",
-  "Audit trail",
-];
+type Language = "en" | "el";
+
+const navTargets = ["/how-it-works", "/merchants", "/compliance", "/pilot"];
+
+const content = {
+  en: {
+    subtitle: "Full coin-change flow",
+    navItems: ["Flow", "Merchants", "Compliance", "Pilot"],
+    badge: "How it works",
+    heroLabel: "From cash purchase to wallet ledger",
+    title: "How Digital Coin Bank Works",
+    intro:
+      "The customer pays with cash first. The merchant calculates the coin change owed, then sends only that coin-change amount digitally to the customer's Coin Bank wallet.",
+    boundary:
+      "This is not Apple Pay, not a card payment flow, and not a live regulated banking product yet. It is a compliance-aware MVP concept for pilot controls and future regulated implementation.",
+    methodsTitle: "Three transfer methods",
+    methods: [
+      ["POS integration", "Future POS flow where the cashier can prepare the coin-change transfer automatically after a cash sale."],
+      ["QR / wallet code", "The customer shows a wallet code and the merchant routes the change to the correct wallet."],
+      ["Merchant manual entry", "Best for MVP: enter customer identifier, receipt ID, merchant ID, and coin-change amount."],
+    ],
+    timelineTitle: "Step-by-step process",
+    steps: [
+      "Customer pays with cash.",
+      "Merchant calculates the change.",
+      'Customer requests: "Send it to my Coin Bank."',
+      "Merchant uses POS, QR, or manual entry.",
+      "Wallet receives the coin change.",
+      "Ledger entry is created for receipt, merchant, user, timestamp, and amount.",
+      "Customer can save now or use future investment features later.",
+    ],
+    transactionTitle: "Simulated transaction",
+    transactionLabels: {
+      purchase: "Purchase total",
+      paid: "Cash paid",
+      change: "Coin change",
+      wallet: "Wallet credit",
+      status: "Ledger created",
+    },
+    traceTitle: "Traceability fields",
+    traceItems: ["Receipt ID R-2048", "Merchant ID M-1182", "User ID U-3921", "Timestamp 14:32", "Wallet ledger WL-8841"],
+    blockedTitle: "Blocked suspicious scenario",
+    blockedText:
+      "If someone tries to turn a large fake change amount into wallet balance, the system should block it. For example, EUR 48.00 of claimed change from a EUR 2.00 cash sale violates change-only logic and should trigger admin review.",
+    complianceTitle: "Compliance-aware, not overclaimed",
+    complianceText:
+      "The MVP models audit trail, AML risk flags, pilot controls, and future regulated implementation needs. It does not claim legal approval or production banking status.",
+    cta: "Review merchant use case",
+  },
+  el: {
+    subtitle: "Πλήρης ροή ψηφιακών ρέστων",
+    navItems: ["Ροή", "Έμποροι", "Συμμόρφωση", "Pilot"],
+    badge: "Πώς λειτουργεί",
+    heroLabel: "Από αγορά με μετρητά σε wallet ledger",
+    title: "Πώς λειτουργεί το Digital Coin Bank",
+    intro:
+      "Ο πελάτης πληρώνει πρώτα με μετρητά. Ο έμπορος υπολογίζει τα ψιλά που οφείλονται και στέλνει ψηφιακά μόνο αυτό το ποσό στο Coin Bank wallet του πελάτη.",
+    boundary:
+      "Δεν είναι Apple Pay, δεν είναι πληρωμή με κάρτα και δεν είναι ακόμα live ρυθμιζόμενο τραπεζικό προϊόν. Είναι compliance-aware MVP concept για pilot controls και μελλοντική ρυθμιζόμενη υλοποίηση.",
+    methodsTitle: "Τρεις τρόποι μεταφοράς",
+    methods: [
+      ["POS integration", "Μελλοντική ροή POS όπου ο ταμίας μπορεί να προετοιμάζει αυτόματα τη μεταφορά ρέστων μετά την αγορά με μετρητά."],
+      ["QR / wallet code", "Ο πελάτης δείχνει wallet code και ο έμπορος δρομολογεί τα ρέστα στο σωστό wallet."],
+      ["Merchant manual entry", "Ιδανικό για MVP: εισαγωγή customer identifier, receipt ID, merchant ID και ποσού ρέστων."],
+    ],
+    timelineTitle: "Βήμα προς βήμα",
+    steps: [
+      "Ο πελάτης πληρώνει με μετρητά.",
+      "Ο έμπορος υπολογίζει τα ρέστα.",
+      "Ο πελάτης ζητά: «Στείλτε τα στο Coin Bank μου».",
+      "Ο έμπορος χρησιμοποιεί POS, QR ή manual entry.",
+      "Το wallet λαμβάνει τα ψηφιακά ρέστα.",
+      "Δημιουργείται ledger entry για απόδειξη, έμπορο, χρήστη, timestamp και ποσό.",
+      "Ο πελάτης μπορεί να αποταμιεύσει τώρα ή να χρησιμοποιήσει μελλοντικές επενδυτικές λειτουργίες αργότερα.",
+    ],
+    transactionTitle: "Simulated συναλλαγή",
+    transactionLabels: {
+      purchase: "Σύνολο αγοράς",
+      paid: "Μετρητά",
+      change: "Ρέστα",
+      wallet: "Wallet credit",
+      status: "Ledger created",
+    },
+    traceTitle: "Πεδία traceability",
+    traceItems: ["Receipt ID R-2048", "Merchant ID M-1182", "User ID U-3921", "Timestamp 14:32", "Wallet ledger WL-8841"],
+    blockedTitle: "Μπλοκαρισμένο ύποπτο σενάριο",
+    blockedText:
+      "Αν κάποιος προσπαθήσει να μετατρέψει ψεύτικο μεγάλο ποσό ρέστων σε wallet balance, το σύστημα πρέπει να το μπλοκάρει. Για παράδειγμα, EUR 48.00 υποτιθέμενα ρέστα από αγορά EUR 2.00 παραβιάζουν τη change-only λογική και πρέπει να πάνε σε admin review.",
+    complianceTitle: "Compliance-aware, χωρίς υπερβολικούς ισχυρισμούς",
+    complianceText:
+      "Το MVP μοντελοποιεί audit trail, AML risk flags, pilot controls και ανάγκες μελλοντικής ρυθμιζόμενης υλοποίησης. Δεν ισχυρίζεται νομική έγκριση ή production banking status.",
+    cta: "Δείτε τη merchant χρήση",
+  },
+} as const;
 
 export default function HowItWorksPage() {
+  const [language, setLanguage] = useState<Language>("en");
+  const copy = content[language];
+
   return (
-    <main className="min-h-screen bg-[#061528] text-white">
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-6 py-8 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-5 py-4 backdrop-blur">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8fd3ff] text-sm font-bold text-[#061528]">
-              DCB
+    <main className="min-h-screen bg-[#041226] text-white">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_18%,rgba(216,189,122,0.17),transparent_28%),radial-gradient(circle_at_75%_10%,rgba(155,220,255,0.16),transparent_28%),linear-gradient(135deg,#071a33,#041226_60%,#020815)]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
+          <header className="flex flex-col gap-4 rounded-[2rem] border border-white/10 bg-white/7 px-5 py-4 backdrop-blur lg:flex-row lg:items-center lg:justify-between lg:rounded-full">
+            <Link className="flex items-center gap-3" href="/">
+              <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#d8bd7a]/60 bg-[#c7a65a] text-sm font-bold text-[#041226]">
+                DCB
+              </div>
+              <div>
+                <p className="text-sm font-semibold">Digital Coin Bank</p>
+                <p className="hidden text-xs text-[#a9c7df] sm:block">{copy.subtitle}</p>
+              </div>
+            </Link>
+            <nav className="hidden items-center gap-6 text-sm font-medium text-[#c7d9ea] xl:flex">
+              {copy.navItems.map((item, index) => (
+                <a className="hover:text-white" href={navTargets[index]} key={item}>
+                  {item}
+                </a>
+              ))}
+            </nav>
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid grid-cols-2 rounded-full border border-white/10 bg-[#071c35] p-1">
+                {(["en", "el"] as const).map((option) => (
+                  <button
+                    className={`rounded-full px-4 py-2 text-xs font-semibold ${
+                      language === option ? "bg-[#d8bd7a] text-[#041226]" : "text-[#b7c8da]"
+                    }`}
+                    key={option}
+                    onClick={() => setLanguage(option)}
+                    type="button"
+                  >
+                    {option.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              <span className="hidden rounded-full border border-[#d8bd7a]/40 px-4 py-2 text-sm font-semibold text-[#f4ddb0] lg:block">
+                {copy.badge}
+              </span>
             </div>
-            <span className="text-sm font-semibold tracking-wide text-white">
-              Digital Coin Bank
-            </span>
-          </div>
-          <span className="hidden rounded-full border border-[#8fd3ff]/30 px-4 py-2 text-sm text-[#bfe7ff] sm:inline-flex">
-            How it works
-          </span>
-        </header>
+          </header>
 
-        <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="space-y-8">
-            <div className="inline-flex w-fit rounded-full border border-[#8fd3ff]/30 bg-[#8fd3ff]/10 px-4 py-2 text-sm font-medium text-[#bfe7ff]">
-              Post-purchase coin change flow
-            </div>
-            <div className="space-y-6">
-              <h1 className="max-w-4xl text-5xl font-semibold leading-tight tracking-normal text-white sm:text-6xl lg:text-7xl">
-                How Digital Coin Bank Works
+          <section className="grid items-center gap-10 py-20 lg:grid-cols-[1fr_0.95fr]">
+            <div>
+              <p className="inline-flex rounded-full border border-[#d8bd7a]/30 bg-[#d8bd7a]/10 px-4 py-2 text-sm font-medium text-[#f4ddb0]">
+                {copy.heroLabel}
+              </p>
+              <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
+                {copy.title}
               </h1>
-              <p className="max-w-2xl text-lg leading-8 text-[#c9d8e8] sm:text-xl">
-                The customer pays with cash first. Digital Coin Bank begins
-                after that purchase, when the merchant needs to return coin
-                change.
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-[#c9d8e8]">
+                {copy.intro}
+              </p>
+              <p className="mt-5 rounded-3xl border border-white/10 bg-white/8 p-5 leading-7 text-[#c9d8e8]">
+                {copy.boundary}
               </p>
             </div>
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <p className="text-base leading-8 text-[#c9d8e8]">
-                At MVP stage, this is not Apple Pay and not a card payment
-                flow. The customer does not pay through the app. The merchant
-                sends only the coin change digitally to the customer&apos;s Coin
-                Bank wallet.
-              </p>
-            </div>
-          </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.07] p-5 shadow-2xl shadow-black/30">
-            <div className="rounded-[1.5rem] bg-[#f6fbff] p-6 text-[#061528]">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                Example transfer
-              </p>
-              <div className="mt-6 rounded-2xl bg-white p-5 shadow-sm">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-sm text-[#60758a]">Cash purchase</p>
-                    <h2 className="mt-1 text-3xl font-semibold">EUR 9.42</h2>
+            <div className="rounded-[2rem] border border-white/10 bg-white/8 p-4">
+              <div className="rounded-[1.5rem] bg-[#f7fbff] p-5 text-[#041226]">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
+                  {copy.transactionTitle}
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl bg-white p-4 shadow-sm">
+                    <p className="text-sm text-[#617890]">{copy.transactionLabels.purchase}</p>
+                    <p className="mt-2 text-2xl font-semibold">EUR 9.42</p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-sm text-[#60758a]">Coin change</p>
-                    <p className="mt-1 text-2xl font-semibold text-[#11618f]">
-                      EUR 0.58
-                    </p>
+                  <div className="rounded-2xl bg-white p-4 shadow-sm">
+                    <p className="text-sm text-[#617890]">{copy.transactionLabels.paid}</p>
+                    <p className="mt-2 text-2xl font-semibold">EUR 10.00</p>
                   </div>
                 </div>
-                <div className="mt-5 rounded-2xl bg-[#eaf6ff] p-4">
-                  <p className="text-sm font-medium text-[#29465f]">
-                    Sent to Coin Bank wallet
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-[#60758a]">
-                    Receipt ID R-2048 - Merchant ID M-1182 - User ID U-3921
-                  </p>
+                <div className="mt-3 rounded-2xl border border-[#d8bd7a]/50 bg-[#fff8e8] p-4">
+                  <p className="text-sm font-semibold text-[#86672a]">{copy.transactionLabels.change}</p>
+                  <p className="mt-2 text-3xl font-semibold">EUR 0.58</p>
+                </div>
+                <div className="mt-3 rounded-2xl bg-[#041226] p-4 text-white">
+                  <p className="text-sm text-[#9bb5cc]">{copy.transactionLabels.wallet}</p>
+                  <p className="mt-2 text-3xl font-semibold text-[#d8bd7a]">+EUR 0.58</p>
+                  <p className="mt-3 text-sm text-[#c9d8e8]">{copy.transactionLabels.status}</p>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </section>
 
-      <section className="bg-[#f5f9fc] px-6 py-20 text-[#061528] sm:px-8 lg:px-12">
+      <section className="bg-[#f5f9fc] px-6 py-20 text-[#041226] sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl space-y-16">
           <section>
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                Transfer methods
-              </p>
-              <h2 className="mt-4 text-4xl font-semibold tracking-normal">
-                Three ways merchants can send coin change.
-              </h2>
-            </div>
+            <h2 className="text-4xl font-semibold">{copy.methodsTitle}</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {transferMethods.map((method) => (
-                <article
-                  className="rounded-3xl border border-[#dce7f0] bg-white p-6 shadow-sm"
-                  key={method.title}
-                >
-                  <h3 className="text-xl font-semibold">{method.title}</h3>
-                  <p className="mt-4 leading-7 text-[#526a80]">
-                    {method.description}
-                  </p>
+              {copy.methods.map(([title, text]) => (
+                <article className="rounded-3xl border border-[#dce7f0] bg-white p-6 shadow-sm" key={title}>
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="mt-4 leading-7 text-[#526a80]">{text}</p>
                 </article>
               ))}
             </div>
           </section>
 
           <section className="rounded-[2rem] border border-[#dce7f0] bg-white p-8 shadow-sm">
-            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                  Step by step
-                </p>
-                <h2 className="mt-4 text-3xl font-semibold">
-                  From cash payment to digital wallet balance.
-                </h2>
-                <p className="mt-5 leading-7 text-[#526a80]">
-                  The MVP keeps payment behavior familiar while replacing loose
-                  coins with a traceable wallet credit.
-                </p>
-              </div>
-              <div className="grid gap-4">
-                {processSteps.map((step, index) => (
-                  <div
-                    className="flex gap-4 rounded-2xl bg-[#f5f9fc] p-4"
-                    key={step}
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#061528] text-sm font-semibold text-white">
-                      {index + 1}
-                    </div>
-                    <p className="self-center font-medium text-[#29465f]">
-                      {step}
-                    </p>
+            <h2 className="text-4xl font-semibold">{copy.timelineTitle}</h2>
+            <div className="mt-8 grid gap-3">
+              {copy.steps.map((step, index) => (
+                <div className="flex gap-4 rounded-2xl bg-[#f5f9fc] p-4" key={step}>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#041226] text-sm font-semibold text-white">
+                    {index + 1}
                   </div>
-                ))}
-              </div>
+                  <p className="self-center font-medium leading-6 text-[#29465f]">{step}</p>
+                </div>
+              ))}
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-3xl bg-[#061528] p-8 text-white">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8fd3ff]">
-                MVP boundary
+          <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="rounded-[2rem] bg-[#041226] p-8 text-white">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8bd7a]">
+                {copy.traceTitle}
               </p>
-              <h2 className="mt-4 text-3xl font-semibold">
-                Digital Coin Bank moves change, not the original payment.
-              </h2>
-              <p className="mt-5 leading-7 text-[#c9d8e8]">
-                The merchant already received cash from the customer. Digital
-                Coin Bank records and routes the coin change portion into the
-                wallet, using demo-only logic until real providers are approved.
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-[#dce7f0] bg-white p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
-                Compliance basics
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold">
-                Every change transfer should be traceable.
-              </h2>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {complianceItems.map((item) => (
-                  <div
-                    className="rounded-2xl border border-[#dce7f0] bg-[#f5f9fc] p-4 font-medium text-[#29465f]"
-                    key={item}
-                  >
+              <div className="mt-6 grid gap-3">
+                {copy.traceItems.map((item) => (
+                  <div className="rounded-2xl border border-white/10 bg-white/8 p-4 text-[#c9d8e8]" key={item}>
                     {item}
                   </div>
                 ))}
               </div>
             </div>
+            <div className="rounded-[2rem] border border-[#d8bd7a]/40 bg-[#fff8e8] p-8">
+              <h2 className="text-3xl font-semibold text-[#5b461b]">{copy.blockedTitle}</h2>
+              <p className="mt-5 leading-8 text-[#6b5b38]">{copy.blockedText}</p>
+              <div className="mt-6 rounded-2xl bg-white p-4 font-semibold text-[#8b2f2f]">
+                EUR 48.00 change request blocked for review
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-[2rem] bg-[#dfe6ee] p-8">
+            <h2 className="text-3xl font-semibold">{copy.complianceTitle}</h2>
+            <p className="mt-4 leading-8 text-[#3e5368]">{copy.complianceText}</p>
+            <a className="mt-8 inline-flex rounded-full bg-[#041226] px-6 py-3 text-sm font-semibold text-white" href="/merchants">
+              {copy.cta}
+            </a>
           </section>
         </div>
       </section>

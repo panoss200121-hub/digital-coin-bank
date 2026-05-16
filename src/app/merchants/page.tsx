@@ -1,414 +1,262 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
-type Lang = "en" | "el";
+type Language = "en" | "el";
 
-const copy = {
+const navTargets = ["/how-it-works", "/merchants", "/compliance", "/pilot"];
+
+const content = {
   en: {
-    nav: {
-      badge: "Merchant infrastructure",
-      home: "Home",
-      flow: "How it works",
-      language: "Language",
-    },
-    hero: {
-      label: "For merchants, cafés, bakeries, pharmacies and retail stores",
-      title: "Send coin change digitally. Keep the cash payment simple.",
-      subtitle:
-        "Digital Coin Bank helps merchants reduce physical coin handling by sending a customer's spare change directly to their Coin Bank wallet after a normal cash purchase.",
-      primary: "See merchant flow",
-      secondary: "Review controls",
-    },
-    conceptCards: [
-      {
-        title: "Cash stays cash",
-        text: "The customer still pays with cash at checkout. Digital Coin Bank only upgrades the coin-change moment.",
-      },
-      {
-        title: "Coins become wallet credit",
-        text: "Instead of handing over small coins, the merchant sends the change amount to the customer's digital wallet.",
-      },
-      {
-        title: "A digital piggy bank",
-        text: "The customer keeps collecting small amounts that normally disappear in pockets, cars or jars.",
-      },
-    ],
-    flowTitle: "Merchant transfer flow",
-    flowSubtitle:
-      "The process is designed to feel familiar at checkout, while creating a traceable digital record.",
-    steps: [
-      "Customer pays with cash",
-      "Merchant calculates coin change",
-      "Customer asks to send it to Coin Bank",
-      "Merchant selects POS, QR or manual entry",
-      "Receipt ID and merchant ID are recorded",
-      "Customer wallet receives the change",
-    ],
-    methodsTitle: "Three ways to send change",
-    methods: [
-      {
-        title: "POS integration",
-        tag: "Best for chains",
-        text: "Future POS connection where the cashier can press “Send to Coin Bank” after the cash sale.",
-      },
-      {
-        title: "QR / wallet code",
-        tag: "Best for small shops",
-        text: "The customer shows a wallet code and the merchant sends only the coin-change amount.",
-      },
-      {
-        title: "Manual merchant entry",
-        tag: "Best for MVP",
-        text: "The merchant enters phone, email or wallet code, receipt ID, and the change amount.",
-      },
-    ],
-    benefitsTitle: "Why merchants would care",
-    benefits: [
-      "Less friction with small coins at checkout",
-      "Better customer experience without forcing card payments",
-      "Traceable transaction reference for each wallet credit",
-      "A modern fintech feature for cash-heavy stores",
-      "Pilot-ready for bakeries, cafés, pharmacies and supermarkets",
-    ],
-    controlsTitle: "Controls that protect the merchant and the platform",
-    controls: [
-      "Maximum change threshold per transaction",
-      "Required receipt ID",
-      "Merchant ID and operator traceability",
-      "Duplicate receipt detection",
-      "AML alert logic for suspicious amounts",
-      "Audit trail for every wallet credit",
-    ],
-    demo: {
+    subtitle: "Merchant coin-change console",
+    navItems: ["Flow", "Merchants", "Compliance", "Pilot"],
+    badge: "Merchant page",
+    label: "For cafés, bakeries, pharmacies, shops and chains",
+    title: "Accept cash as usual. Digitize only the coin-change moment.",
+    intro:
+      "Digital Coin Bank helps merchants reduce coin handling while offering customers a modern wallet experience after a normal cash purchase.",
+    primary: "Explore pilot plan",
+    secondary: "Review controls",
+    preview: {
       title: "Merchant console preview",
       sale: "Cash sale",
       paid: "Cash paid",
       change: "Coin change",
+      customer: "Customer wallet code",
       action: "Send to Coin Bank wallet",
-      record: "Ledger recorded",
+      record: "Receipt ID, merchant ID, timestamp and ledger trace recorded",
     },
-    cta: {
-      title: "Designed for a controlled merchant pilot.",
-      text: "Start with selected merchants, simulated POS logic and strict limits before moving to bank or payment-provider integrations.",
-      button: "Next: build pilot dashboard",
-    },
+    methodsTitle: "Three transfer methods",
+    methods: [
+      ["POS integration", "Future path for larger chains that want change calculation and transfer preparation inside POS."],
+      ["QR / wallet code", "Customer shows a wallet code and the merchant sends only the change amount."],
+      ["Manual entry", "Best for MVP. Merchant enters receipt ID, wallet identifier, and coin-change amount."],
+    ],
+    benefitsTitle: "Merchant benefits",
+    benefits: [
+      "Reduce physical coin handling at the counter.",
+      "Keep accepting cash without forcing cards or app payments.",
+      "Offer a premium post-purchase experience.",
+      "Attach every transfer to receipt ID, merchant ID and timestamp.",
+      "Prepare for scalable POS integration later.",
+    ],
+    controlsTitle: "Operational controls",
+    controls: [
+      "Maximum change amount per transaction",
+      "Required receipt ID",
+      "Merchant ID and operator traceability",
+      "Duplicate receipt checks",
+      "AML threshold monitoring",
+      "Audit trail for every wallet credit",
+    ],
+    pilotTitle: "Pilot suitability",
+    pilotText:
+      "A controlled pilot can start with bakeries, cafés, pharmacies, mini markets, or selected retail chains. Manual or QR flow is enough to validate customer demand before real integrations.",
+    ctaTitle: "Ready for a controlled merchant pilot.",
+    ctaText:
+      "Test the cash-to-digital coin-change flow with selected stores, simulated wallet balances, strict limits and compliance-aware review.",
+    ctaButton: "Open pilot page",
   },
   el: {
-    nav: {
-      badge: "Υποδομή για εμπόρους",
-      home: "Αρχική",
-      flow: "Πώς λειτουργεί",
-      language: "Γλώσσα",
-    },
-    hero: {
-      label: "Για καταστήματα, cafés, φούρνους, φαρμακεία και λιανική",
-      title: "Στείλτε τα ρέστα ψηφιακά. Κρατήστε την πληρωμή με μετρητά απλή.",
-      subtitle:
-        "Το Digital Coin Bank βοηθά τους εμπόρους να μειώσουν τη διαχείριση κερμάτων, στέλνοντας τα μικρά ρέστα απευθείας στο Coin Bank wallet του πελάτη μετά από κανονική αγορά με μετρητά.",
-      primary: "Δείτε τη ροή εμπόρου",
-      secondary: "Δείτε τους ελέγχους",
-    },
-    conceptCards: [
-      {
-        title: "Τα μετρητά παραμένουν μετρητά",
-        text: "Ο πελάτης πληρώνει κανονικά με μετρητά στο ταμείο. Το Digital Coin Bank βελτιώνει μόνο τη στιγμή των κερμάτων.",
-      },
-      {
-        title: "Τα κέρματα γίνονται wallet credit",
-        text: "Αντί να δοθούν μικρά κέρματα, ο έμπορος στέλνει το ποσό των ρέστων στο ψηφιακό wallet του πελάτη.",
-      },
-      {
-        title: "Ένας ψηφιακός κουμπαράς",
-        text: "Ο πελάτης μαζεύει μικρά ποσά που συνήθως χάνονται σε τσέπες, αυτοκίνητα ή βάζα.",
-      },
-    ],
-    flowTitle: "Ροή μεταφοράς από τον έμπορο",
-    flowSubtitle:
-      "Η διαδικασία πρέπει να είναι απλή στο ταμείο, αλλά να δημιουργεί πλήρως ιχνηλάσιμο ψηφιακό αρχείο.",
-    steps: [
-      "Ο πελάτης πληρώνει με μετρητά",
-      "Ο έμπορος υπολογίζει τα ρέστα",
-      "Ο πελάτης ζητά αποστολή στο Coin Bank",
-      "Ο έμπορος επιλέγει POS, QR ή manual entry",
-      "Καταγράφονται receipt ID και merchant ID",
-      "Το wallet του πελάτη πιστώνεται",
-    ],
-    methodsTitle: "Τρεις τρόποι αποστολής ρέστων",
-    methods: [
-      {
-        title: "POS integration",
-        tag: "Ιδανικό για αλυσίδες",
-        text: "Μελλοντική σύνδεση με POS, όπου ο ταμίας πατά “Send to Coin Bank” μετά την αγορά με μετρητά.",
-      },
-      {
-        title: "QR / wallet code",
-        tag: "Ιδανικό για μικρά καταστήματα",
-        text: "Ο πελάτης δείχνει wallet code και ο έμπορος στέλνει μόνο το ποσό των κερμάτων.",
-      },
-      {
-        title: "Manual merchant entry",
-        tag: "Ιδανικό για MVP",
-        text: "Ο έμπορος εισάγει τηλέφωνο, email ή wallet code, receipt ID και ποσό ρέστων.",
-      },
-    ],
-    benefitsTitle: "Γιατί έχει αξία για τους εμπόρους",
-    benefits: [
-      "Λιγότερη τριβή με μικρά κέρματα στο ταμείο",
-      "Καλύτερη εμπειρία πελάτη χωρίς υποχρεωτική χρήση κάρτας",
-      "Ιχνηλάσιμη αναφορά συναλλαγής για κάθε wallet credit",
-      "Σύγχρονη fintech λειτουργία για cash-heavy καταστήματα",
-      "Έτοιμο για pilot σε φούρνους, cafés, φαρμακεία και supermarkets",
-    ],
-    controlsTitle: "Έλεγχοι που προστατεύουν έμπορο και πλατφόρμα",
-    controls: [
-      "Μέγιστο επιτρεπτό ποσό ανά συναλλαγή",
-      "Υποχρεωτικό receipt ID",
-      "Ιχνηλασιμότητα merchant ID και operator",
-      "Έλεγχος διπλής χρήσης απόδειξης",
-      "AML alerts για ύποπτα ποσά",
-      "Audit trail για κάθε wallet credit",
-    ],
-    demo: {
+    subtitle: "Merchant console για ψηφιακά ρέστα",
+    navItems: ["Ροή", "Έμποροι", "Συμμόρφωση", "Pilot"],
+    badge: "Σελίδα εμπόρων",
+    label: "Για καφέ, φούρνους, φαρμακεία, καταστήματα και αλυσίδες",
+    title: "Δέχεστε μετρητά κανονικά. Ψηφιοποιείτε μόνο τη στιγμή των ρέστων.",
+    intro:
+      "Το Digital Coin Bank βοηθά τους εμπόρους να μειώσουν τη διαχείριση κερμάτων και να προσφέρουν σύγχρονη wallet εμπειρία μετά από μια κανονική αγορά με μετρητά.",
+    primary: "Δείτε το pilot plan",
+    secondary: "Δείτε τους ελέγχους",
+    preview: {
       title: "Προεπισκόπηση merchant console",
       sale: "Αγορά με μετρητά",
-      paid: "Μετρητά που δόθηκαν",
-      change: "Ρέστα σε κέρματα",
+      paid: "Μετρητά",
+      change: "Ρέστα",
+      customer: "Customer wallet code",
       action: "Αποστολή στο Coin Bank wallet",
-      record: "Καταγραφή στο ledger",
+      record: "Receipt ID, merchant ID, timestamp και ledger trace καταγράφονται",
     },
-    cta: {
-      title: "Σχεδιασμένο για ελεγχόμενο merchant pilot.",
-      text: "Ξεκινάμε με επιλεγμένους εμπόρους, simulated POS logic και αυστηρά όρια πριν προχωρήσουμε σε πραγματικές τραπεζικές ή payment-provider συνδέσεις.",
-      button: "Επόμενο: pilot dashboard",
-    },
+    methodsTitle: "Τρεις τρόποι μεταφοράς",
+    methods: [
+      ["POS integration", "Μελλοντική διαδρομή για μεγαλύτερες αλυσίδες που θέλουν υπολογισμό ρέστων και προετοιμασία μεταφοράς μέσα στο POS."],
+      ["QR / wallet code", "Ο πελάτης δείχνει wallet code και ο έμπορος στέλνει μόνο το ποσό των ρέστων."],
+      ["Manual entry", "Ιδανικό για MVP. Ο έμπορος εισάγει receipt ID, wallet identifier και ποσό ρέστων."],
+    ],
+    benefitsTitle: "Οφέλη για εμπόρους",
+    benefits: [
+      "Λιγότερη διαχείριση φυσικών κερμάτων στο ταμείο.",
+      "Συνέχιση αποδοχής μετρητών χωρίς υποχρεωτική κάρτα ή app payment.",
+      "Πιο premium εμπειρία μετά την αγορά.",
+      "Κάθε μεταφορά συνδέεται με receipt ID, merchant ID και timestamp.",
+      "Προετοιμασία για scalable POS integration αργότερα.",
+    ],
+    controlsTitle: "Λειτουργικοί έλεγχοι",
+    controls: [
+      "Μέγιστο ποσό ρέστων ανά συναλλαγή",
+      "Υποχρεωτικό receipt ID",
+      "Merchant ID και operator traceability",
+      "Έλεγχος διπλής χρήσης απόδειξης",
+      "AML threshold monitoring",
+      "Audit trail για κάθε wallet credit",
+    ],
+    pilotTitle: "Καταλληλότητα για pilot",
+    pilotText:
+      "Ένα ελεγχόμενο pilot μπορεί να ξεκινήσει με φούρνους, καφέ, φαρμακεία, mini markets ή επιλεγμένες αλυσίδες. Manual ή QR flow αρκεί για να αξιολογηθεί η ζήτηση πριν από πραγματικές διασυνδέσεις.",
+    ctaTitle: "Έτοιμο για ελεγχόμενο merchant pilot.",
+    ctaText:
+      "Δοκιμάστε τη ροή cash-to-digital coin-change με επιλεγμένα καταστήματα, simulated wallet balances, αυστηρά όρια και compliance-aware review.",
+    ctaButton: "Άνοιγμα pilot page",
   },
-};
+} as const;
 
 export default function MerchantsPage() {
-  const [lang, setLang] = useState<Lang>("en");
-  const t = copy[lang];
+  const [language, setLanguage] = useState<Language>("en");
+  const copy = content[language];
 
   return (
-    <main className="min-h-screen bg-[#061527] text-white">
+    <main className="min-h-screen bg-[#041226] text-white">
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(191,155,83,0.18),transparent_28%),radial-gradient(circle_at_75%_15%,rgba(86,178,255,0.18),transparent_30%)]" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-6 lg:px-8">
-          <header className="flex items-center justify-between rounded-full border border-white/10 bg-white/8 px-4 py-3 backdrop-blur">
-            <a href="/" className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d7b56d] text-sm font-black text-[#061527]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(216,189,122,0.17),transparent_28%),radial-gradient(circle_at_80%_12%,rgba(155,220,255,0.15),transparent_28%),linear-gradient(135deg,#071a33,#041226_60%,#020815)]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
+          <header className="flex flex-col gap-4 rounded-[2rem] border border-white/10 bg-white/7 px-5 py-4 backdrop-blur lg:flex-row lg:items-center lg:justify-between lg:rounded-full">
+            <Link className="flex items-center gap-3" href="/">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c7a65a] text-sm font-bold text-[#041226]">
                 DCB
               </div>
               <div>
-                <div className="text-sm font-bold">Digital Coin Bank</div>
-                <div className="text-xs text-slate-300">{t.nav.badge}</div>
+                <p className="text-sm font-semibold">Digital Coin Bank</p>
+                <p className="hidden text-xs text-[#a9c7df] sm:block">{copy.subtitle}</p>
               </div>
-            </a>
-
-            <div className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-              <a href="/" className="hover:text-white">
-                {t.nav.home}
-              </a>
-              <a href="/how-it-works" className="hover:text-white">
-                {t.nav.flow}
-              </a>
-            </div>
-
-            <div className="flex rounded-full border border-white/10 bg-[#03101f] p-1">
-              {(["en", "el"] as Lang[]).map((item) => (
-                <button
-                  key={item}
-                  onClick={() => setLang(item)}
-                  className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                    lang === item
-                      ? "bg-[#d7b56d] text-[#061527]"
-                      : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  {item.toUpperCase()}
-                </button>
+            </Link>
+            <nav className="hidden items-center gap-6 text-sm font-medium text-[#c7d9ea] xl:flex">
+              {copy.navItems.map((item, index) => (
+                <a className="hover:text-white" href={navTargets[index]} key={item}>
+                  {item}
+                </a>
               ))}
+            </nav>
+            <div className="flex items-center gap-3">
+              <div className="grid grid-cols-2 rounded-full border border-white/10 bg-[#071c35] p-1">
+                {(["en", "el"] as const).map((option) => (
+                  <button
+                    className={`rounded-full px-4 py-2 text-xs font-semibold ${
+                      language === option ? "bg-[#d8bd7a] text-[#041226]" : "text-[#b7c8da]"
+                    }`}
+                    key={option}
+                    onClick={() => setLanguage(option)}
+                    type="button"
+                  >
+                    {option.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              <span className="hidden rounded-full border border-[#d8bd7a]/40 px-4 py-2 text-sm font-semibold text-[#f4ddb0] lg:block">
+                {copy.badge}
+              </span>
             </div>
           </header>
 
-          <div className="grid items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr]">
+          <section className="grid items-center gap-12 py-20 lg:grid-cols-[1fr_0.95fr]">
             <div>
-              <div className="mb-5 inline-flex rounded-full border border-[#d7b56d]/30 bg-[#d7b56d]/10 px-4 py-2 text-xs font-semibold text-[#f2d99c]">
-                {t.hero.label}
-              </div>
-
-              <h1 className="max-w-3xl text-5xl font-black tracking-tight text-white md:text-7xl">
-                {t.hero.title}
-              </h1>
-
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                {t.hero.subtitle}
+              <p className="inline-flex rounded-full border border-[#d8bd7a]/30 bg-[#d8bd7a]/10 px-4 py-2 text-sm font-medium text-[#f4ddb0]">
+                {copy.label}
               </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#merchant-flow"
-                  className="rounded-full bg-[#d7b56d] px-5 py-3 text-sm font-bold text-[#061527] shadow-lg shadow-[#d7b56d]/20"
-                >
-                  {t.hero.primary}
+              <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-tight sm:text-6xl">
+                {copy.title}
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-[#c9d8e8]">
+                {copy.intro}
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a className="rounded-full bg-[#d8bd7a] px-6 py-3 text-center text-sm font-semibold text-[#041226]" href="/pilot">
+                  {copy.primary}
                 </a>
-                <a
-                  href="#controls"
-                  className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
-                >
-                  {t.hero.secondary}
+                <a className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-white" href="#controls">
+                  {copy.secondary}
                 </a>
               </div>
             </div>
-
-            <div className="rounded-[2rem] border border-white/10 bg-white/10 p-4 shadow-2xl shadow-black/30">
-              <div className="rounded-[1.5rem] bg-slate-50 p-5 text-[#061527]">
-                <div className="flex items-center justify-between">
-                  <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#2c75a3]">
-                    {t.demo.title}
+            <div className="rounded-[2rem] border border-white/10 bg-white/8 p-4">
+              <div className="rounded-[1.5rem] bg-[#f7fbff] p-5 text-[#041226]">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
+                  {copy.preview.title}
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl bg-white p-4 shadow-sm">
+                    <p className="text-sm text-[#617890]">{copy.preview.sale}</p>
+                    <p className="mt-2 text-2xl font-semibold">EUR 9.42</p>
                   </div>
-                  <div className="rounded-full bg-[#fff2d2] px-3 py-1 text-xs font-bold text-[#8a6a1f]">
-                    MVP
-                  </div>
-                </div>
-
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="text-xs text-slate-500">{t.demo.sale}</div>
-                    <div className="mt-2 text-2xl font-black">EUR 9.42</div>
-                  </div>
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="text-xs text-slate-500">{t.demo.paid}</div>
-                    <div className="mt-2 text-2xl font-black">EUR 10.00</div>
+                  <div className="rounded-2xl bg-white p-4 shadow-sm">
+                    <p className="text-sm text-[#617890]">{copy.preview.paid}</p>
+                    <p className="mt-2 text-2xl font-semibold">EUR 10.00</p>
                   </div>
                 </div>
-
-                <div className="mt-3 rounded-2xl border border-[#d7b56d]/40 bg-[#fff6df] p-4">
-                  <div className="text-xs font-semibold text-[#8a6a1f]">
-                    {t.demo.change}
-                  </div>
-                  <div className="mt-2 flex items-end justify-between">
-                    <div className="text-3xl font-black">EUR 0.58</div>
-                    <button className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#061527] shadow">
-                      {t.demo.action}
-                    </button>
-                  </div>
+                <div className="mt-3 rounded-2xl border border-[#d8bd7a]/50 bg-[#fff8e8] p-4">
+                  <p className="text-sm font-semibold text-[#86672a]">{copy.preview.change}</p>
+                  <p className="mt-2 text-3xl font-semibold">EUR 0.58</p>
+                  <p className="mt-3 text-sm text-[#6b5b38]">{copy.preview.customer}</p>
                 </div>
-
-                <div className="mt-3 rounded-2xl bg-[#061527] p-4 text-white">
-                  <div className="text-xs text-slate-300">{t.demo.record}</div>
-                  <div className="mt-2 text-2xl font-black text-[#d7b56d]">
-                    +EUR 0.58
-                  </div>
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-[10px] text-slate-300">
-                    <span className="rounded-full bg-white/10 px-2 py-1">Receipt ID</span>
-                    <span className="rounded-full bg-white/10 px-2 py-1">Merchant ID</span>
-                    <span className="rounded-full bg-white/10 px-2 py-1">User ID</span>
-                  </div>
+                <div className="mt-3 rounded-2xl bg-[#041226] p-4 text-white">
+                  <p className="text-sm text-[#9bb5cc]">{copy.preview.action}</p>
+                  <p className="mt-2 text-3xl font-semibold text-[#d8bd7a]">+EUR 0.58</p>
+                  <p className="mt-3 text-sm text-[#c9d8e8]">{copy.preview.record}</p>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="grid gap-4 pb-16 md:grid-cols-3">
-            {t.conceptCards.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-3xl border border-white/10 bg-white/8 p-6"
-              >
-                <h3 className="text-lg font-bold text-[#f2d99c]">{card.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-300">{card.text}</p>
-              </div>
-            ))}
-          </div>
+          </section>
         </div>
       </section>
 
-      <section id="merchant-flow" className="bg-slate-50 px-6 py-20 text-[#061527] lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <div className="text-xs font-black uppercase tracking-[0.35em] text-[#2c75a3]">
-              Merchant flow
-            </div>
-            <h2 className="mt-3 text-4xl font-black">{t.flowTitle}</h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{t.flowSubtitle}</p>
-          </div>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {t.steps.map((step, index) => (
-              <div key={step} className="rounded-3xl border border-slate-200 bg-white p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#061527] text-sm font-black text-[#d7b56d]">
-                  {index + 1}
-                </div>
-                <p className="mt-5 font-bold">{step}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 py-20 text-[#061527] lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-4xl font-black">{t.methodsTitle}</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {t.methods.map((method) => (
-              <div key={method.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                <div className="mb-4 inline-flex rounded-full bg-[#fff2d2] px-3 py-1 text-xs font-bold text-[#8a6a1f]">
-                  {method.tag}
-                </div>
-                <h3 className="text-xl font-black">{method.title}</h3>
-                <p className="mt-4 leading-7 text-slate-600">{method.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="controls" className="bg-[#061527] px-6 py-20 text-white lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-          <div>
-            <div className="text-xs font-black uppercase tracking-[0.35em] text-[#d7b56d]">
-              Merchant value
-            </div>
-            <h2 className="mt-3 text-4xl font-black">{t.benefitsTitle}</h2>
-            <div className="mt-8 grid gap-3">
-              {t.benefits.map((item) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-white/8 p-4 text-slate-200">
-                  {item}
-                </div>
+      <section className="bg-[#f5f9fc] px-6 py-20 text-[#041226] sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl space-y-16">
+          <section>
+            <h2 className="text-4xl font-semibold">{copy.methodsTitle}</h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
+              {copy.methods.map(([title, text]) => (
+                <article className="rounded-3xl border border-[#dce7f0] bg-white p-6 shadow-sm" key={title}>
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="mt-4 leading-7 text-[#526a80]">{text}</p>
+                </article>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div>
-            <div className="text-xs font-black uppercase tracking-[0.35em] text-[#7cc7ff]">
-              Compliance-aware
+          <section id="controls" className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-[2rem] bg-[#041226] p-8 text-white">
+              <h2 className="text-4xl font-semibold">{copy.benefitsTitle}</h2>
+              <div className="mt-6 grid gap-3">
+                {copy.benefits.map((item) => (
+                  <div className="rounded-2xl border border-white/10 bg-white/8 p-4 text-[#c9d8e8]" key={item}>
+                    {item}
+                  </div>
+                ))}
+              </div>
             </div>
-            <h2 className="mt-3 text-4xl font-black">{t.controlsTitle}</h2>
-            <div className="mt-8 grid gap-3">
-              {t.controls.map((item) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-white/8 p-4 text-slate-200">
-                  {item}
-                </div>
-              ))}
+            <div className="rounded-[2rem] bg-[#dfe6ee] p-8">
+              <h2 className="text-4xl font-semibold">{copy.controlsTitle}</h2>
+              <div className="mt-6 grid gap-3">
+                {copy.controls.map((item) => (
+                  <div className="rounded-2xl bg-white p-4 text-[#29465f] shadow-sm" key={item}>
+                    {item}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="bg-slate-50 px-6 py-20 text-[#061527] lg:px-8">
-        <div className="mx-auto max-w-5xl rounded-[2rem] border border-slate-200 bg-white p-10 text-center shadow-xl shadow-slate-200">
-          <h2 className="text-4xl font-black">{t.cta.title}</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-lg leading-8 text-slate-600">
-            {t.cta.text}
-          </p>
-          <a
-            href="/how-it-works"
-            className="mt-8 inline-flex rounded-full bg-[#061527] px-6 py-3 text-sm font-bold text-white"
-          >
-            {t.cta.button}
-          </a>
+          <section className="rounded-[2rem] border border-[#dce7f0] bg-white p-8 shadow-sm">
+            <h2 className="text-4xl font-semibold">{copy.pilotTitle}</h2>
+            <p className="mt-4 max-w-4xl leading-8 text-[#526a80]">{copy.pilotText}</p>
+          </section>
+
+          <section className="rounded-[2rem] bg-[#041226] p-8 text-white">
+            <h2 className="text-4xl font-semibold">{copy.ctaTitle}</h2>
+            <p className="mt-4 max-w-4xl leading-8 text-[#c9d8e8]">{copy.ctaText}</p>
+            <a className="mt-8 inline-flex rounded-full bg-[#d8bd7a] px-6 py-3 text-sm font-semibold text-[#041226]" href="/pilot">
+              {copy.ctaButton}
+            </a>
+          </section>
         </div>
       </section>
     </main>
