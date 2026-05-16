@@ -4,6 +4,8 @@ import { useState } from "react";
 
 type Language = "en" | "el";
 
+const navTargets = ["/how-it-works", "#compliance", "#partners", "#pilot"];
+
 const content = {
   en: {
     navTagline: "Cash-to-digital change platform",
@@ -339,8 +341,14 @@ export default function Home() {
             </div>
 
             <nav className="hidden items-center gap-6 text-sm font-medium text-[#c7d9ea] xl:flex">
-              {copy.navItems.map((item) => (
-                <span key={item}>{item}</span>
+              {copy.navItems.map((item, index) => (
+                <a
+                  className="transition hover:text-white"
+                  href={navTargets[index]}
+                  key={item}
+                >
+                  {item}
+                </a>
               ))}
             </nav>
 
@@ -399,18 +407,18 @@ export default function Home() {
                 ))}
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <button
-                  className="rounded-full bg-[#9bdcff] px-6 py-3 text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
-                  type="button"
+                <a
+                  className="rounded-full bg-[#9bdcff] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
+                  href="/how-it-works"
                 >
                   {copy.primaryButton}
-                </button>
-                <button
-                  className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white"
-                  type="button"
+                </a>
+                <a
+                  className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-white"
+                  href="#pilot"
                 >
                   {copy.secondaryButton}
-                </button>
+                </a>
               </div>
             </div>
 
@@ -580,7 +588,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section>
+          <section id="partners">
             <div className="mb-8 max-w-3xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
                 {copy.rolesEyebrow}
@@ -604,7 +612,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr]">
+          <section
+            className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr]"
+            id="compliance"
+          >
             <div className="rounded-[2rem] bg-[#dff3ff] p-8">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#11618f]">
                 {copy.complianceEyebrow}
@@ -628,7 +639,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+          <section
+            className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]"
+            id="pilot"
+          >
             <div className="rounded-[2rem] border border-[#dce7f0] bg-white p-8 shadow-sm">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1f7fb2]">
                 {copy.futureEyebrow}
@@ -684,18 +698,18 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-col justify-end gap-3">
-            <button
-              className="rounded-full bg-[#9bdcff] px-6 py-3 text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
-              type="button"
+            <a
+              className="rounded-full bg-[#9bdcff] px-6 py-3 text-center text-sm font-semibold text-[#041226] shadow-lg shadow-[#9bdcff]/20"
+              href="/how-it-works"
             >
               {copy.ctaPrimary}
-            </button>
-            <button
-              className="rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white"
-              type="button"
+            </a>
+            <a
+              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-white"
+              href="#compliance"
             >
               {copy.ctaSecondary}
-            </button>
+            </a>
           </div>
         </div>
       </section>
