@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Language = "en" | "el";
 
-const navTargets = ["/how-it-works", "#compliance", "#partners", "#pilot"];
+const navTargets = ["/how-it-works", "#compliance", "/merchants", "#pilot"];
 
 const content = {
   en: {
