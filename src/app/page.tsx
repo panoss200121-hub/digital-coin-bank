@@ -143,6 +143,9 @@ function ShellHeader({
               {item}
             </Link>
           ))}
+          <Link href="/#demo-suite" className="transition hover:text-white">
+            Demo
+          </Link>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -488,7 +491,82 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-24 text-[#061326]">
+      <section id="demo-suite" className="bg-[#061326] px-4 py-24 text-white">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-3xl">
+            <p className="text-xs font-black uppercase tracking-[0.26em] text-[#f0cc72]">
+              {language === "en" ? "Product demo suite" : "Product demo suite"}
+            </p>
+            <h2 className="mt-5 text-4xl font-black tracking-[-0.04em] sm:text-6xl">
+              {language === "en"
+                ? "Explore the live MVP simulation"
+                : "Δες το live MVP simulation"}
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              {language === "en"
+                ? "Three simulated product layers show how customers, merchants and compliance teams experience the coin-change flow in pilot mode."
+                : "Τρία simulated product layers δείχνουν πώς πελάτες, έμποροι και compliance ομάδες βλέπουν τη ροή των ρέστων σε pilot mode."}
+            </p>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            {[
+              [
+                "/customer-demo",
+                "Customer",
+                "Customer Wallet Demo",
+                "Wallet balance, spare coin transactions, digital piggy bank logic and future savings preview.",
+                "Try Customer Demo",
+              ],
+              [
+                "/merchant-demo",
+                "Merchant",
+                "Merchant Console Demo",
+                "Cash purchase, change owed calculation, wallet code, send action and receipt-backed ledger record.",
+                "Open Merchant Console",
+              ],
+              [
+                "/admin-demo",
+                "Admin",
+                "Admin / Compliance Demo",
+                "Transaction ledger, AML threshold logic, suspicious flags, audit trail and simulated admin actions.",
+                "View Admin Controls",
+              ],
+            ].map(([href, role, title, text, button]) => (
+              <Link
+                key={href}
+                href={href}
+                className="group rounded-[2rem] border border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/10 transition hover:-translate-y-1 hover:bg-white/[0.1]"
+              >
+                <div className="mb-8 rounded-[1.5rem] border border-white/10 bg-[#07172c] p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-[#77d5ff]/10 px-3 py-1 text-xs font-black text-[#9de6ff]">
+                      {role}
+                    </span>
+                    <span className="text-sm font-black text-[#f0cc72]">
+                      +0.58
+                    </span>
+                  </div>
+                  <div className="mt-4 h-2 rounded-full bg-white/10">
+                    <div className="h-2 w-3/4 rounded-full bg-gradient-to-r from-[#2f8cff] to-[#f0cc72] dcb-flow-line" />
+                  </div>
+                  <div className="mt-4 grid gap-2">
+                    <div className="h-8 rounded-xl bg-white/10" />
+                    <div className="h-8 rounded-xl bg-white/5" />
+                  </div>
+                </div>
+                <h3 className="text-2xl font-black text-white">{title}</h3>
+                <p className="mt-4 leading-7 text-slate-300">{text}</p>
+                <span className="mt-7 inline-flex rounded-full bg-[#f0cc72] px-5 py-3 text-sm font-black text-[#061326]">
+                  {button}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="hidden bg-white px-4 py-24 text-[#061326]">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-3xl">
             <SectionKicker>{language === "en" ? "Interactive demos" : "Interactive demos"}</SectionKicker>
@@ -592,11 +670,14 @@ export default function Home() {
             <p className="mt-5 max-w-3xl leading-8 text-slate-300">{t.finalText}</p>
           </div>
           <div className="flex flex-col justify-end gap-3">
-            <Link href="/pilot" className="rounded-full bg-[#f0cc72] px-6 py-4 text-center text-sm font-black text-[#061326]">
-              {language === "en" ? "Review pilot infrastructure" : "Δες το pilot infrastructure"}
+            <Link href="/customer-demo" className="rounded-full bg-[#f0cc72] px-6 py-4 text-center text-sm font-black text-[#061326]">
+              Test the MVP flow
             </Link>
-            <Link href="/how-it-works" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">
-              {language === "en" ? "Explore the coin flow" : "Δες τη ροή των ρέστων"}
+            <Link href="/merchant-demo" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">
+              Open the merchant console
+            </Link>
+            <Link href="/admin-demo" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">
+              Review compliance controls
             </Link>
           </div>
         </div>

@@ -63,6 +63,7 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 lg:flex">
           {t.nav.map((item, index) => <Link key={item} href={routes[index]} className="hover:text-white">{item}</Link>)}
+          <Link href="/#demo-suite" className="hover:text-white">Demo</Link>
         </nav>
         <div className="flex items-center gap-2">
           <div className="grid grid-cols-2 rounded-full border border-white/10 bg-white/5 p-1">
@@ -189,8 +190,12 @@ export default function PilotPage() {
       <section className="bg-[#f4f8fb] px-4 py-24 text-[#061326]">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-4xl font-black tracking-[-0.04em] sm:text-6xl">
-            {language === "en" ? "Open the pilot demos" : "Άνοιγμα pilot demos"}
+            {language === "en" ? "Pilot demo environment" : "Άνοιγμα pilot demos"}
           </h2>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+            Present the pilot through three simulated roles: customer wallet,
+            merchant console and admin / compliance controls.
+          </p>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {[
               ["/customer-demo", "Customer demo", "Demo wallet and coin-credit history."],
@@ -231,8 +236,9 @@ export default function PilotPage() {
             <p className="mt-5 max-w-3xl leading-8 text-slate-300">{t.ctaText}</p>
           </div>
           <div className="flex flex-col justify-end gap-3">
-            <Link href="/compliance" className="rounded-full bg-[#f0cc72] px-6 py-4 text-center text-sm font-black text-[#061326]">{language === "en" ? "Review compliance model" : "Δες compliance model"}</Link>
-            <Link href="/merchants" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">{language === "en" ? "Merchant page" : "Σελίδα εμπόρων"}</Link>
+            <Link href="/customer-demo" className="rounded-full bg-[#f0cc72] px-6 py-4 text-center text-sm font-black text-[#061326]">Test the MVP flow</Link>
+            <Link href="/merchant-demo" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">Open the merchant console</Link>
+            <Link href="/admin-demo" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">Review compliance controls</Link>
           </div>
         </div>
       </section>
