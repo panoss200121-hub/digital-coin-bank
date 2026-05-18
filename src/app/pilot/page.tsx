@@ -187,6 +187,27 @@ export default function PilotPage() {
       </section>
 
       <section className="bg-[#f4f8fb] px-4 py-24 text-[#061326]">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-4xl font-black tracking-[-0.04em] sm:text-6xl">
+            {language === "en" ? "Open the pilot demos" : "Άνοιγμα pilot demos"}
+          </h2>
+          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+            {[
+              ["/customer-demo", "Customer demo", "Demo wallet and coin-credit history."],
+              ["/merchant-demo", "Merchant console", "Cash checkout and coin-change transfer simulation."],
+              ["/admin-demo", "Admin controls", "Ledger, AML and review control layer."],
+            ].map(([href, title, text]) => (
+              <Link key={href} href={href} className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="mb-8 h-1.5 w-14 rounded-full bg-gradient-to-r from-[#2f8cff] to-[#f0cc72]" />
+                <h3 className="text-2xl font-black">{title}</h3>
+                <p className="mt-4 leading-7 text-slate-600">{text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f4f8fb] px-4 py-24 text-[#061326]">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <div className="rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm">
             <p className="text-xs font-black uppercase tracking-[0.24em] text-[#2f8cff]">{language === "en" ? "What is simulated" : "Τι είναι simulated"}</p>

@@ -488,6 +488,30 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-white px-4 py-24 text-[#061326]">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-3xl">
+            <SectionKicker>{language === "en" ? "Interactive demos" : "Interactive demos"}</SectionKicker>
+            <h2 className="mt-5 text-4xl font-black tracking-[-0.04em] sm:text-6xl">
+              {language === "en" ? "Open the simulated product layer." : "Άνοιξε το simulated product layer."}
+            </h2>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {[
+              ["/customer-demo", "Try customer demo", "Demo wallet, transaction feed and spare-change simulation."],
+              ["/merchant-demo", "Open merchant console", "Calculate coin change and simulate wallet crediting."],
+              ["/admin-demo", "View admin controls", "Review ledger rows, AML flags and pilot actions."],
+            ].map(([href, title, text]) => (
+              <Link key={href} href={href} className="rounded-[2rem] border border-slate-200 bg-[#f7fbff] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="mb-8 h-1.5 w-14 rounded-full bg-gradient-to-r from-[#2f8cff] to-[#f0cc72]" />
+                <h3 className="text-2xl font-black">{title}</h3>
+                <p className="mt-4 leading-7 text-slate-600">{text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#061326] px-4 py-24 text-white">
         <div className="mx-auto max-w-7xl">
           <h2 className="max-w-3xl text-4xl font-black tracking-[-0.04em] sm:text-6xl">
