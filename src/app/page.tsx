@@ -30,7 +30,7 @@ const copy = {
     badge: "MVP concept",
     heroTitle: "Turn coin change into a digital balance.",
     heroText:
-      "The customer pays with cash. The merchant calculates the coin change owed. Instead of returning loose coins, the merchant sends the value to the customer's Digital Coin Bank wallet with receipt, merchant and ledger traceability.",
+      "Pay cash as usual. Instead of receiving loose coins, get the value credited to your Digital Coin Bank wallet with merchant and receipt traceability.",
     primary: "See how it works",
     secondary: "Try wallet demo",
     flowTitle: "How the coin-change flow works",
@@ -157,7 +157,7 @@ function Header({
   const t = copy[language];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08111f]/90 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#050b16]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d7b46a]/30 bg-white text-sm font-semibold text-[#08111f] shadow-sm">
@@ -383,7 +383,7 @@ export default function Home() {
   const t = copy[language];
 
   return (
-    <main className="min-h-screen bg-[#08111f]">
+    <main className="min-h-screen bg-[#050b16]">
       <Header language={language} setLanguage={setLanguage} />
 
       <section className="relative overflow-hidden px-4 pb-20 pt-32 text-white sm:px-6 lg:px-8 lg:pb-28">
@@ -400,8 +400,8 @@ export default function Home() {
         </div>
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e9d59a]">{t.badge}</p>
-            <h1 className="mt-5 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">{t.heroTitle}</h1>
+            <p className="text-sm font-medium text-[#e9d59a]">{t.badge}</p>
+            <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl">{t.heroTitle}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{t.heroText}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/how-it-works" className="rounded-full bg-[#2f8cff] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#1f7be8]">
@@ -436,7 +436,7 @@ export default function Home() {
       <section className="bg-[#0b1627] px-4 py-24 text-white sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#8fbfff]">Compliance-aware MVP</p>
+            <p className="text-sm font-medium text-[#8fbfff]">Compliance-aware MVP</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t.trustTitle}</h2>
             <p className="mt-5 max-w-2xl leading-7 text-slate-300">{t.trustText}</p>
           </div>
@@ -486,7 +486,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e9d59a]">Product demo suite</p>
+              <p className="text-sm font-medium text-[#e9d59a]">Product demo suite</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t.demoTitle}</h2>
               <p className="mt-5 leading-7 text-slate-300">{t.demoText}</p>
             </div>

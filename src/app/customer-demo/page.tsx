@@ -65,7 +65,7 @@ function formatEuro(value: number) {
 function Header({ language, setLanguage }: { language: Language; setLanguage: (language: Language) => void }) {
   const t = copy[language];
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08111f]/90 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#050b16]/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d7b46a]/30 bg-white text-sm font-semibold text-[#08111f]">DCB</span>
@@ -108,7 +108,7 @@ export default function CustomerDemoPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#08111f]">
+    <main className="min-h-screen bg-[#050b16]">
       <Header language={language} setLanguage={setLanguage} />
       <section className="relative overflow-hidden px-4 pb-20 pt-32 text-white sm:px-6 lg:px-8">
         <svg className="pointer-events-none absolute right-0 top-20 h-[560px] w-[780px] text-white/10" viewBox="0 0 780 560" fill="none" aria-hidden="true">
@@ -121,8 +121,8 @@ export default function CustomerDemoPage() {
           <DemoNav />
           <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#e9d59a]">{t.badge}</p>
-              <h1 className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">{t.title}</h1>
+              <p className="text-sm font-medium text-[#e9d59a]">{t.badge}</p>
+              <h1 className="mt-5 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl lg:text-6xl">{t.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">{t.intro}</p>
               <button type="button" onClick={simulate} className="mt-9 rounded-full bg-[#2f8cff] px-6 py-3 text-sm font-semibold text-white">{t.simulate}</button>
               {success ? <p className="mt-4 text-sm font-semibold text-[#e9d59a]">{t.success}</p> : null}
