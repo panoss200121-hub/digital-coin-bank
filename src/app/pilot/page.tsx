@@ -5,185 +5,214 @@ import { useState } from "react";
 
 type Language = "en" | "el";
 
-const navTargets = ["/how-it-works", "/merchants", "/compliance", "/pilot"];
+const routes = ["/how-it-works", "/merchants", "/compliance", "/pilot"];
 
-const content = {
+const copy = {
   en: {
-    subtitle: "Controlled pilot plan",
-    navItems: ["Flow", "Merchants", "Compliance", "Pilot"],
-    badge: "Pilot-ready",
-    label: "Front-end demo platform",
+    nav: ["Flow", "Merchants", "Compliance", "Pilot"],
+    subtitle: "Coin change infrastructure",
+    badge: "MVP concept",
+    label: "Controlled demo proposal",
     title: "Pilot-ready cash-to-digital coin infrastructure",
     intro:
-      "Digital Coin Bank can be tested with selected merchants, simulated wallet balances, receipt-backed ledger entries, and compliance review flows before any real financial integrations.",
-    stagesTitle: "Pilot stages",
-    stages: [
-      "Selected merchants",
-      "Simulated POS / manual transfer flow",
-      "Customer wallet demo",
-      "Receipt and ledger tracking",
-      "AML threshold monitoring",
-      "Admin review simulation",
-      "Feedback and validation",
-      "Future bank / EMI integration",
-    ],
-    audiencesTitle: "Pilot audiences",
-    audiences: ["Bakeries", "Cafés", "Pharmacies", "Mini markets", "Supermarket chains", "Banks / fintech partners"],
-    rolesTitle: "Demo roles",
+      "A serious pilot can test selected merchants, simulated wallet credits, receipt-backed ledger entries and compliance review flows before any real financial integrations.",
+    stages: ["Selected merchants", "Simulated POS / manual flow", "Customer wallet demo", "Receipt and ledger tracking", "AML threshold monitoring", "Admin review simulation", "Feedback and validation", "Future bank / EMI integration"],
+    audiences: ["Bakeries", "Cafes", "Pharmacies", "Mini markets", "Supermarkets", "Banks / fintech partners"],
     roles: [
-      ["Customer", "Views wallet balance, receipt-backed ledger entries, savings and future investment preview."],
-      ["Merchant", "Submits coin-change transfer with receipt ID, merchant ID, timestamp and wallet reference."],
-      ["Admin / Compliance", "Reviews AML flags, duplicate receipt alerts, threshold breaches and audit trail."],
+      ["Customer", "Views wallet balance, ledger history, savings milestones and future investment previews."],
+      ["Merchant", "Submits coin-change transfer with receipt ID, merchant ID, operator reference and wallet ID."],
+      ["Admin / Compliance", "Reviews AML alerts, duplicate receipts, threshold breaches and audit logs."],
     ],
-    simulatedTitle: "What is simulated",
     simulated: ["Wallet balance", "Transaction ledger", "Merchant transfer", "Investment preview", "Compliance alerts"],
-    notRealTitle: "What is not real yet",
-    notReal: ["No real money movement", "No actual bank account connection", "No real KYC provider", "No real investment execution", "No production payment rails"],
+    notReal: ["No real money movement", "No actual bank connection", "No real KYC provider", "No real investment execution", "No production payment rails"],
     ctaTitle: "Validate the model before regulated integrations.",
     ctaText:
-      "The pilot should prove that customers understand the digital piggy bank, merchants can operate the change flow, and compliance teams can review traceable events.",
-    ctaButton: "Review compliance requirements",
+      "The pilot should prove that customers understand the digital piggy bank, merchants can operate the change flow and compliance teams can review traceable events.",
   },
   el: {
-    subtitle: "Ελεγχόμενο pilot plan",
-    navItems: ["Ροή", "Έμποροι", "Συμμόρφωση", "Pilot"],
-    badge: "Pilot-ready",
-    label: "Front-end demo platform",
+    nav: ["Ροή", "Έμποροι", "Συμμόρφωση", "Pilot"],
+    subtitle: "Υποδομή για ψηφιακά ρέστα",
+    badge: "MVP concept",
+    label: "Ελεγχόμενη demo πρόταση",
     title: "Pilot-ready υποδομή για cash-to-digital ρέστα",
     intro:
-      "Το Digital Coin Bank μπορεί να δοκιμαστεί με επιλεγμένους εμπόρους, simulated wallet balances, receipt-backed ledger entries και compliance review flows πριν από οποιαδήποτε πραγματική χρηματοοικονομική διασύνδεση.",
-    stagesTitle: "Στάδια pilot",
-    stages: [
-      "Επιλεγμένοι έμποροι",
-      "Simulated POS / manual transfer flow",
-      "Customer wallet demo",
-      "Receipt και ledger tracking",
-      "AML threshold monitoring",
-      "Admin review simulation",
-      "Feedback και validation",
-      "Μελλοντική bank / EMI integration",
-    ],
-    audiencesTitle: "Pilot audiences",
-    audiences: ["Φούρνοι", "Καφέ", "Φαρμακεία", "Mini markets", "Αλυσίδες supermarket", "Τράπεζες / fintech partners"],
-    rolesTitle: "Demo roles",
+      "Ένα σοβαρό pilot μπορεί να δοκιμάσει επιλεγμένους εμπόρους, simulated wallet credits, receipt-backed ledger entries και compliance review flows πριν από πραγματικές χρηματοοικονομικές διασυνδέσεις.",
+    stages: ["Επιλεγμένοι έμποροι", "Simulated POS / manual flow", "Customer wallet demo", "Receipt and ledger tracking", "AML threshold monitoring", "Admin review simulation", "Feedback and validation", "Μελλοντική bank / EMI integration"],
+    audiences: ["Φούρνοι", "Καφέ", "Φαρμακεία", "Mini markets", "Supermarkets", "Τράπεζες / fintech partners"],
     roles: [
-      ["Customer", "Βλέπει wallet balance, receipt-backed ledger entries, savings και future investment preview."],
-      ["Merchant", "Υποβάλλει coin-change transfer με receipt ID, merchant ID, timestamp και wallet reference."],
-      ["Admin / Compliance", "Ελέγχει AML flags, duplicate receipt alerts, threshold breaches και audit trail."],
+      ["Customer", "Βλέπει wallet balance, ledger history, savings milestones και future investment previews."],
+      ["Merchant", "Υποβάλλει coin-change transfer με receipt ID, merchant ID, operator reference και wallet ID."],
+      ["Admin / Compliance", "Ελέγχει AML alerts, duplicate receipts, threshold breaches και audit logs."],
     ],
-    simulatedTitle: "Τι είναι simulated",
     simulated: ["Wallet balance", "Transaction ledger", "Merchant transfer", "Investment preview", "Compliance alerts"],
-    notRealTitle: "Τι δεν είναι πραγματικό ακόμα",
-    notReal: ["Δεν υπάρχει πραγματική κίνηση χρημάτων", "Δεν υπάρχει σύνδεση με τραπεζικό λογαριασμό", "Δεν υπάρχει πραγματικός KYC provider", "Δεν υπάρχει πραγματική εκτέλεση επενδύσεων", "Δεν υπάρχουν production payment rails"],
-    ctaTitle: "Επικυρώστε το μοντέλο πριν από ρυθμιζόμενες διασυνδέσεις.",
+    notReal: ["Δεν υπάρχει πραγματική κίνηση χρημάτων", "Δεν υπάρχει πραγματική τραπεζική σύνδεση", "Δεν υπάρχει real KYC provider", "Δεν υπάρχει investment execution", "Δεν υπάρχουν production payment rails"],
+    ctaTitle: "Επικύρωση του μοντέλου πριν από regulated integrations.",
     ctaText:
-      "Το pilot πρέπει να αποδείξει ότι οι πελάτες κατανοούν τον ψηφιακό κουμπαρά, οι έμποροι μπορούν να εκτελέσουν τη ροή ρέστων και οι compliance teams μπορούν να αξιολογήσουν ανιχνεύσιμα γεγονότα.",
-    ctaButton: "Δείτε τις compliance απαιτήσεις",
+      "Το pilot πρέπει να αποδείξει ότι οι πελάτες κατανοούν τον ψηφιακό κουμπαρά, οι έμποροι μπορούν να λειτουργήσουν τη ροή ρέστων και οι compliance ομάδες μπορούν να ελέγξουν traceable events.",
   },
-} as const;
+};
+
+function Header({ language, setLanguage }: { language: Language; setLanguage: (language: Language) => void }) {
+  const t = copy[language];
+  return (
+    <header className="fixed left-0 right-0 top-0 z-50 px-4 pt-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-white/10 bg-[#07172c]/80 px-4 py-3 shadow-2xl shadow-black/25 backdrop-blur-2xl">
+        <Link href="/" className="flex items-center gap-3">
+          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-[#f5d98b] to-[#9f7422] text-xs font-black text-[#061326]">DCB</div>
+          <div><p className="text-sm font-black text-white">Digital Coin Bank</p><p className="hidden text-xs text-slate-400 sm:block">{t.subtitle}</p></div>
+        </Link>
+        <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-300 lg:flex">
+          {t.nav.map((item, index) => <Link key={item} href={routes[index]} className="hover:text-white">{item}</Link>)}
+        </nav>
+        <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 rounded-full border border-white/10 bg-white/5 p-1">
+            {(["en", "el"] as const).map((item) => <button key={item} type="button" onClick={() => setLanguage(item)} className={`rounded-full px-3 py-1.5 text-xs font-black uppercase ${language === item ? "bg-[#f0cc72] text-[#061326]" : "text-slate-400"}`}>{item}</button>)}
+          </div>
+          <span className="hidden rounded-full border border-[#f0cc72]/30 px-4 py-2 text-xs font-black text-[#f0cc72] sm:inline-flex">{t.badge}</span>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function PilotDashboard() {
+  const roadmap = [
+    "Selected merchants",
+    "Simulated wallet transfer",
+    "Ledger tracking",
+    "AML review",
+    "Partner integration later",
+  ];
+
+  return (
+    <div className="rounded-[2rem] border border-white/15 bg-white/[0.08] p-4 shadow-2xl shadow-black/35 backdrop-blur-xl">
+      <div className="rounded-[1.5rem] bg-[#f7fbff] p-5 text-[#061326]">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">Pilot dashboard</p>
+          <span className="rounded-full bg-[#dff5ff] px-3 py-1 text-xs font-black text-[#1670a7]">controlled</span>
+        </div>
+        <div className="mt-5 grid grid-cols-3 gap-3">
+          {[
+            ["24", "wallet credits"],
+            ["6", "merchants"],
+            ["1", "alert"],
+          ].map(([value, label]) => (
+            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <p className="text-3xl font-black">{value}</p>
+              <p className="mt-1 text-xs font-semibold text-slate-500">{label}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 rounded-3xl bg-[#061326] p-5 text-white">
+          <p className="text-sm text-slate-400">Latest transfer</p>
+          <div className="mt-3 flex items-center justify-between">
+            <div><p className="font-black">Fresh Bakery</p><p className="text-xs text-slate-400">Receipt R-2048</p></div>
+            <p className="text-2xl font-black text-[#f0cc72]">+EUR 0.58</p>
+          </div>
+          <div className="mt-4 rounded-2xl border border-[#f0cc72]/25 bg-[#f0cc72]/10 px-4 py-3 text-xs font-black text-[#ffe4a1]">AML threshold OK</div>
+        </div>
+        <div className="mt-4 rounded-3xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-slate-500">
+            Pilot roadmap
+          </p>
+          <div className="relative mt-5 grid gap-3">
+            <div className="absolute bottom-3 left-3 top-3 w-px bg-gradient-to-b from-[#2f8cff] via-[#f0cc72] to-slate-200" />
+            {roadmap.map((item, index) => (
+              <div key={item} className="relative flex items-center gap-3 pl-1">
+                <div className={`z-10 h-5 w-5 rounded-full border-4 border-white ${index < 4 ? "bg-[#2f8cff] shadow-lg shadow-[#2f8cff]/25" : "bg-[#f0cc72]"}`} />
+                <span className="rounded-2xl bg-[#f4f8fb] px-4 py-3 text-xs font-black text-slate-700">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function PilotPage() {
   const [language, setLanguage] = useState<Language>("en");
-  const copy = content[language];
+  const t = copy[language];
 
   return (
-    <main className="min-h-screen bg-[#041226] text-white">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(216,189,122,0.17),transparent_28%),radial-gradient(circle_at_80%_12%,rgba(155,220,255,0.15),transparent_28%),linear-gradient(135deg,#071a33,#041226_60%,#020815)]" />
-        <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
-          <header className="flex flex-col gap-4 rounded-[2rem] border border-white/10 bg-white/7 px-5 py-4 backdrop-blur lg:flex-row lg:items-center lg:justify-between lg:rounded-full">
-            <Link className="flex items-center gap-3" href="/">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c7a65a] text-sm font-bold text-[#041226]">DCB</div>
-              <div>
-                <p className="text-sm font-semibold">Digital Coin Bank</p>
-                <p className="hidden text-xs text-[#a9c7df] sm:block">{copy.subtitle}</p>
-              </div>
-            </Link>
-            <nav className="hidden items-center gap-6 text-sm font-medium text-[#c7d9ea] xl:flex">
-              {copy.navItems.map((item, index) => (
-                <a className="hover:text-white" href={navTargets[index]} key={item}>{item}</a>
-              ))}
-            </nav>
-            <div className="flex items-center gap-3">
-              <div className="grid grid-cols-2 rounded-full border border-white/10 bg-[#071c35] p-1">
-                {(["en", "el"] as const).map((option) => (
-                  <button className={`rounded-full px-4 py-2 text-xs font-semibold ${language === option ? "bg-[#d8bd7a] text-[#041226]" : "text-[#b7c8da]"}`} key={option} onClick={() => setLanguage(option)} type="button">
-                    {option.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-              <span className="hidden rounded-full border border-[#d8bd7a]/40 px-4 py-2 text-sm font-semibold text-[#f4ddb0] lg:block">{copy.badge}</span>
-            </div>
-          </header>
+    <main className="min-h-screen bg-[#061326] text-white">
+      <Header language={language} setLanguage={setLanguage} />
 
-          <section className="py-20">
-            <p className="inline-flex rounded-full border border-[#d8bd7a]/30 bg-[#d8bd7a]/10 px-4 py-2 text-sm font-medium text-[#f4ddb0]">{copy.label}</p>
-            <h1 className="mt-6 max-w-5xl text-5xl font-semibold leading-tight sm:text-6xl">{copy.title}</h1>
-            <p className="mt-6 max-w-4xl text-lg leading-8 text-[#c9d8e8]">{copy.intro}</p>
-          </section>
+      <section className="relative overflow-hidden px-4 pb-24 pt-36 sm:pt-44">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(47,140,255,0.25),transparent_30%),radial-gradient(circle_at_78%_10%,rgba(240,204,114,0.14),transparent_24%),linear-gradient(180deg,#07172c,#061326)]" />
+        <div className="absolute inset-0 dcb-grid opacity-30" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_0.9fr]">
+          <div>
+            <p className="inline-flex rounded-full border border-[#77d5ff]/20 bg-[#77d5ff]/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-[#9de6ff]">{t.label}</p>
+            <h1 className="mt-8 max-w-5xl text-6xl font-black tracking-[-0.06em] sm:text-7xl">{t.title}</h1>
+            <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">{t.intro}</p>
+          </div>
+          <PilotDashboard />
         </div>
       </section>
 
-      <section className="bg-[#f5f9fc] px-6 py-20 text-[#041226] sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl space-y-16">
-          <section>
-            <h2 className="text-4xl font-semibold">{copy.stagesTitle}</h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-4">
-              {copy.stages.map((stage, index) => (
-                <article className="rounded-3xl border border-[#dce7f0] bg-white p-5 shadow-sm" key={stage}>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#041226] text-sm font-semibold text-white">{index + 1}</div>
-                  <p className="mt-4 font-medium leading-6 text-[#29465f]">{stage}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+      <section className="bg-[#f4f8fb] px-4 py-24 text-[#061326]">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-4xl font-black tracking-[-0.04em] sm:text-6xl">{language === "en" ? "Pilot stages" : "Στάδια pilot"}</h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-4">
+            {t.stages.map((stage, index) => (
+              <article key={stage} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="text-4xl font-black text-[#dceaff]">{String(index + 1).padStart(2, "0")}</p>
+                <p className="mt-6 font-black leading-6 text-slate-700">{stage}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="rounded-[2rem] bg-[#041226] p-8 text-white">
-              <h2 className="text-4xl font-semibold">{copy.audiencesTitle}</h2>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {copy.audiences.map((item) => (
-                  <div className="rounded-2xl border border-white/10 bg-white/8 p-4 text-[#c9d8e8]" key={item}>{item}</div>
-                ))}
-              </div>
+      <section className="bg-white px-4 py-24 text-[#061326]">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="rounded-[2.5rem] bg-[#061326] p-8 text-white">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-[#f0cc72]">{language === "en" ? "Pilot audiences" : "Pilot audiences"}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {t.audiences.map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/[0.07] px-4 py-3 text-sm font-bold text-slate-200">{item}</span>)}
             </div>
-            <div className="rounded-[2rem] border border-[#dce7f0] bg-white p-8 shadow-sm">
-              <h2 className="text-4xl font-semibold">{copy.rolesTitle}</h2>
-              <div className="mt-6 grid gap-4">
-                {copy.roles.map(([title, text]) => (
-                  <div className="rounded-2xl bg-[#f5f9fc] p-5" key={title}>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-2 leading-7 text-[#526a80]">{text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {t.roles.map(([title, text]) => (
+              <article key={title} className="rounded-[2rem] border border-slate-200 bg-[#f7fbff] p-6">
+                <h3 className="text-2xl font-black">{title}</h3>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <section className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-[2rem] bg-[#dfe6ee] p-8">
-              <h2 className="text-4xl font-semibold">{copy.simulatedTitle}</h2>
-              <div className="mt-6 grid gap-3">
-                {copy.simulated.map((item) => (
-                  <div className="rounded-2xl bg-white p-4 text-[#29465f] shadow-sm" key={item}>{item}</div>
-                ))}
-              </div>
+      <section className="bg-[#f4f8fb] px-4 py-24 text-[#061326]">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+          <div className="rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-[#2f8cff]">{language === "en" ? "What is simulated" : "Τι είναι simulated"}</p>
+            <div className="mt-6 grid gap-3">
+              {t.simulated.map((item) => <div key={item} className="rounded-2xl bg-[#f4f8fb] px-5 py-4 text-sm font-bold text-slate-700">{item}</div>)}
             </div>
-            <div className="rounded-[2rem] border border-[#d8bd7a]/40 bg-[#fff8e8] p-8">
-              <h2 className="text-4xl font-semibold text-[#5b461b]">{copy.notRealTitle}</h2>
-              <div className="mt-6 grid gap-3">
-                {copy.notReal.map((item) => (
-                  <div className="rounded-2xl bg-white p-4 text-[#6b5b38] shadow-sm" key={item}>{item}</div>
-                ))}
-              </div>
+          </div>
+          <div className="rounded-[2.5rem] border border-[#f0cc72]/40 bg-[#fff8df] p-8">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-[#8a6416]">{language === "en" ? "What is not real yet" : "Τι δεν είναι πραγματικό ακόμα"}</p>
+            <div className="mt-6 grid gap-3">
+              {t.notReal.map((item) => <div key={item} className="rounded-2xl bg-white px-5 py-4 text-sm font-bold text-[#6b5420] shadow-sm">{item}</div>)}
             </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          <section className="rounded-[2rem] bg-[#041226] p-8 text-white">
-            <h2 className="text-4xl font-semibold">{copy.ctaTitle}</h2>
-            <p className="mt-4 max-w-4xl leading-8 text-[#c9d8e8]">{copy.ctaText}</p>
-            <a className="mt-8 inline-flex rounded-full bg-[#d8bd7a] px-6 py-3 text-sm font-semibold text-[#041226]" href="/compliance">{copy.ctaButton}</a>
-          </section>
+      <section className="bg-[#061326] px-4 py-24 text-white">
+        <div className="mx-auto grid max-w-7xl gap-8 rounded-[2.5rem] border border-white/10 bg-white/[0.06] p-8 lg:grid-cols-[1fr_0.45fr]">
+          <div>
+            <h2 className="text-4xl font-black tracking-[-0.04em]">{t.ctaTitle}</h2>
+            <p className="mt-5 max-w-3xl leading-8 text-slate-300">{t.ctaText}</p>
+          </div>
+          <div className="flex flex-col justify-end gap-3">
+            <Link href="/compliance" className="rounded-full bg-[#f0cc72] px-6 py-4 text-center text-sm font-black text-[#061326]">{language === "en" ? "Review compliance model" : "Δες compliance model"}</Link>
+            <Link href="/merchants" className="rounded-full border border-white/15 px-6 py-4 text-center text-sm font-black text-white">{language === "en" ? "Merchant page" : "Σελίδα εμπόρων"}</Link>
+          </div>
         </div>
       </section>
     </main>
